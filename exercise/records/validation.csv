@@ -1,0 +1,452 @@
+target,check,status
+B.1,"primitive trace with powers, length 1",pass
+C.1,"finite exterior main term, length 1",pass
+B.1,"primitive trace with powers, length 2",pass
+C.1,"finite exterior main term, length 2",pass
+B.1,"primitive trace with powers, length 3",pass
+C.1,"finite exterior main term, length 3",pass
+B.1,"primitive trace with powers, length 4",pass
+C.1,"finite exterior main term, length 4",pass
+B.1,"primitive trace with powers, length 5",pass
+C.1,"finite exterior main term, length 5",pass
+B.1,"primitive trace with powers, length 6",pass
+C.1,"finite exterior main term, length 6",pass
+B.1,"primitive trace with powers, length 7",pass
+C.1,"finite exterior main term, length 7",pass
+B.1,"primitive trace with powers, length 8",pass
+C.1,"finite exterior main term, length 8",pass
+B.1,gauge spectra invariant,pass
+B.2,Bass determinant at (0.08+0.12j),pass
+D.4,reciprocity at (0.08+0.12j),pass
+B.2,Bass determinant at (0.23+0.15j),pass
+D.4,reciprocity at (0.23+0.15j),pass
+B.3,quadratic test at -6,pass
+B.3,quadratic test at -5,pass
+B.3,quadratic test at -4,pass
+B.3,quadratic test at 0,pass
+B.3,quadratic test at 4,pass
+B.3,quadratic test at 5,pass
+B.3,quadratic test at 6,pass
+B.4,"vary one non-bridge edge, no common fixed colour",pass
+B.6,exact positive Perron vector of six edge types,pass
+C.3,sine patch on 4 sites per edge,pass
+C.3,sine patch on 6 sites per edge,pass
+C.3,sine patch on 8 sites per edge,pass
+C.2,two-link threshold at 19,pass
+C.2,two-link threshold at 20,pass
+C.2,two-link threshold at 21,pass
+C.2,two-link threshold at 25,pass
+C.2,two-link threshold at 36,pass
+A.5,SU(2) overrelaxation preserves staple score,pass
+A.5,SU(3) overrelaxation preserves staple score,pass
+A.5,complete 36-cell chain inventory,pass
+A.5,chain_su2_L12_b0.01_cold saved mean,pass
+A.1,chain_su2_L12_b0.01_cold group residual,pass
+A.5,chain_su2_L12_b0.01_hot saved mean,pass
+A.1,chain_su2_L12_b0.01_hot group residual,pass
+A.5,chain_su2_L12_b24_cold saved mean,pass
+A.1,chain_su2_L12_b24_cold group residual,pass
+A.5,chain_su2_L12_b24_hot saved mean,pass
+A.1,chain_su2_L12_b24_hot group residual,pass
+A.5,chain_su2_L12_b6_cold saved mean,pass
+A.1,chain_su2_L12_b6_cold group residual,pass
+A.5,chain_su2_L12_b6_hot saved mean,pass
+A.1,chain_su2_L12_b6_hot group residual,pass
+A.5,chain_su2_L16_b0.01_cold saved mean,pass
+A.1,chain_su2_L16_b0.01_cold group residual,pass
+A.5,chain_su2_L16_b0.01_hot saved mean,pass
+A.1,chain_su2_L16_b0.01_hot group residual,pass
+A.5,chain_su2_L16_b24_cold saved mean,pass
+A.1,chain_su2_L16_b24_cold group residual,pass
+A.5,chain_su2_L16_b24_hot saved mean,pass
+A.1,chain_su2_L16_b24_hot group residual,pass
+A.5,chain_su2_L16_b6_cold saved mean,pass
+A.1,chain_su2_L16_b6_cold group residual,pass
+A.5,chain_su2_L16_b6_hot saved mean,pass
+A.1,chain_su2_L16_b6_hot group residual,pass
+A.5,chain_su2_L8_b0.01_cold saved mean,pass
+A.1,chain_su2_L8_b0.01_cold group residual,pass
+A.5,chain_su2_L8_b0.01_hot saved mean,pass
+A.1,chain_su2_L8_b0.01_hot group residual,pass
+A.5,chain_su2_L8_b24_cold saved mean,pass
+A.1,chain_su2_L8_b24_cold group residual,pass
+A.5,chain_su2_L8_b24_hot saved mean,pass
+A.1,chain_su2_L8_b24_hot group residual,pass
+A.5,chain_su2_L8_b6_cold saved mean,pass
+A.1,chain_su2_L8_b6_cold group residual,pass
+A.5,chain_su2_L8_b6_hot saved mean,pass
+A.1,chain_su2_L8_b6_hot group residual,pass
+A.5,chain_su3_L12_b0.01_cold saved mean,pass
+A.1,chain_su3_L12_b0.01_cold group residual,pass
+A.5,chain_su3_L12_b0.01_hot saved mean,pass
+A.1,chain_su3_L12_b0.01_hot group residual,pass
+A.5,chain_su3_L12_b36_cold saved mean,pass
+A.1,chain_su3_L12_b36_cold group residual,pass
+A.5,chain_su3_L12_b36_hot saved mean,pass
+A.1,chain_su3_L12_b36_hot group residual,pass
+A.5,chain_su3_L12_b6_cold saved mean,pass
+A.1,chain_su3_L12_b6_cold group residual,pass
+A.5,chain_su3_L12_b6_hot saved mean,pass
+A.1,chain_su3_L12_b6_hot group residual,pass
+A.5,chain_su3_L16_b0.01_cold saved mean,pass
+A.1,chain_su3_L16_b0.01_cold group residual,pass
+A.5,chain_su3_L16_b0.01_hot saved mean,pass
+A.1,chain_su3_L16_b0.01_hot group residual,pass
+A.5,chain_su3_L16_b36_cold saved mean,pass
+A.1,chain_su3_L16_b36_cold group residual,pass
+A.5,chain_su3_L16_b36_hot saved mean,pass
+A.1,chain_su3_L16_b36_hot group residual,pass
+A.5,chain_su3_L16_b6_cold saved mean,pass
+A.1,chain_su3_L16_b6_cold group residual,pass
+A.5,chain_su3_L16_b6_hot saved mean,pass
+A.1,chain_su3_L16_b6_hot group residual,pass
+A.5,chain_su3_L8_b0.01_cold saved mean,pass
+A.1,chain_su3_L8_b0.01_cold group residual,pass
+A.5,chain_su3_L8_b0.01_hot saved mean,pass
+A.1,chain_su3_L8_b0.01_hot group residual,pass
+A.5,chain_su3_L8_b36_cold saved mean,pass
+A.1,chain_su3_L8_b36_cold group residual,pass
+A.5,chain_su3_L8_b36_hot saved mean,pass
+A.1,chain_su3_L8_b36_hot group residual,pass
+A.5,chain_su3_L8_b6_cold saved mean,pass
+A.1,chain_su3_L8_b6_cold group residual,pass
+A.5,chain_su3_L8_b6_hot saved mean,pass
+A.1,chain_su3_L8_b6_hot group residual,pass
+A.3,positive finite energy factor rank 2,pass
+A.3,positive finite energy factor rank 3,pass
+A.4,beta 0.01 satisfies d=4 contraction test,pass
+B.5,Haar eigenpair 171191,pass
+B.5,Haar eigenpair 171192,pass
+B.5,Haar eigenpair 171193,pass
+B.5,Haar eigenpair 171291,pass
+B.5,Haar eigenpair 171292,pass
+B.5,Haar eigenpair 171293,pass
+B.5,Haar eigenpair 171591,pass
+B.5,Haar eigenpair 171592,pass
+B.5,Haar eigenpair 171593,pass
+B.5,Haar eigenpair 171991,pass
+B.5,Haar eigenpair 171992,pass
+B.5,Haar eigenpair 171993,pass
+B.5,Haar eigenpair 191191,pass
+B.5,Haar eigenpair 191192,pass
+B.5,Haar eigenpair 191193,pass
+B.5,Haar eigenpair 191291,pass
+B.5,Haar eigenpair 191292,pass
+B.5,Haar eigenpair 191293,pass
+B.5,Haar eigenpair 191591,pass
+B.5,Haar eigenpair 191592,pass
+B.5,Haar eigenpair 191593,pass
+B.5,Haar eigenpair 191991,pass
+B.5,Haar eigenpair 191992,pass
+B.5,Haar eigenpair 191993,pass
+B.5,Haar eigenpair 211191,pass
+B.5,Haar eigenpair 211192,pass
+B.5,Haar eigenpair 211193,pass
+B.5,Haar eigenpair 211291,pass
+B.5,Haar eigenpair 211292,pass
+B.5,Haar eigenpair 211293,pass
+B.5,Haar eigenpair 211591,pass
+B.5,Haar eigenpair 211592,pass
+B.5,Haar eigenpair 211593,pass
+B.5,Haar eigenpair 211991,pass
+B.5,Haar eigenpair 211992,pass
+B.5,Haar eigenpair 211993,pass
+B.5,Haar eigenpair 231191,pass
+B.5,Haar eigenpair 231192,pass
+B.5,Haar eigenpair 231193,pass
+B.5,Haar eigenpair 231291,pass
+B.5,Haar eigenpair 231292,pass
+B.5,Haar eigenpair 231293,pass
+B.5,Haar eigenpair 231591,pass
+B.5,Haar eigenpair 231592,pass
+B.5,Haar eigenpair 231593,pass
+B.5,Haar eigenpair 231991,pass
+B.5,Haar eigenpair 231992,pass
+B.5,Haar eigenpair 231993,pass
+B.6,open determinant 0.14,pass
+B.6,open determinant 0.21,pass
+B.6,open determinant 0.33,pass
+C.5,su2_L12_b0.01_cold eigenpair order and residual,pass
+C.5,su2_L12_b0.01_hot eigenpair order and residual,pass
+C.5,su2_L12_b24_cold eigenpair order and residual,pass
+C.5,su2_L12_b24_hot eigenpair order and residual,pass
+C.5,su2_L12_b6_cold eigenpair order and residual,pass
+C.5,su2_L12_b6_hot eigenpair order and residual,pass
+C.5,su2_L16_b0.01_cold eigenpair order and residual,pass
+C.5,su2_L16_b0.01_hot eigenpair order and residual,pass
+C.5,su2_L16_b24_cold eigenpair order and residual,pass
+C.5,su2_L16_b24_hot eigenpair order and residual,pass
+C.5,su2_L16_b6_cold eigenpair order and residual,pass
+C.5,su2_L16_b6_hot eigenpair order and residual,pass
+C.5,su2_L8_b0.01_cold eigenpair order and residual,pass
+C.5,su2_L8_b0.01_hot eigenpair order and residual,pass
+C.5,su2_L8_b24_cold eigenpair order and residual,pass
+C.5,su2_L8_b24_hot eigenpair order and residual,pass
+C.5,su2_L8_b6_cold eigenpair order and residual,pass
+C.5,su2_L8_b6_hot eigenpair order and residual,pass
+C.5,su3_L12_b0.01_cold eigenpair order and residual,pass
+C.5,su3_L12_b0.01_hot eigenpair order and residual,pass
+C.5,su3_L12_b36_cold eigenpair order and residual,pass
+C.5,su3_L12_b36_hot eigenpair order and residual,pass
+C.5,su3_L12_b6_cold eigenpair order and residual,pass
+C.5,su3_L12_b6_hot eigenpair order and residual,pass
+C.5,su3_L16_b0.01_cold eigenpair order and residual,pass
+C.5,su3_L16_b0.01_hot eigenpair order and residual,pass
+C.5,su3_L16_b36_cold eigenpair order and residual,pass
+C.5,su3_L16_b36_hot eigenpair order and residual,pass
+C.5,su3_L16_b6_cold eigenpair order and residual,pass
+C.5,su3_L16_b6_hot eigenpair order and residual,pass
+C.5,su3_L8_b0.01_cold eigenpair order and residual,pass
+C.5,su3_L8_b0.01_hot eigenpair order and residual,pass
+C.5,su3_L8_b36_cold eigenpair order and residual,pass
+C.5,su3_L8_b36_hot eigenpair order and residual,pass
+C.5,su3_L8_b6_cold eigenpair order and residual,pass
+C.5,su3_L8_b6_hot eigenpair order and residual,pass
+C.7,L=4 N=2 pinned samples,pass
+C.7,L=4 N=3 pinned samples,pass
+C.7,L=6 N=2 pinned samples,pass
+C.7,L=6 N=3 pinned samples,pass
+C.7,L=8 N=2 pinned samples,pass
+C.7,L=8 N=3 pinned samples,pass
+C.6,"normalization factor, n=1",pass
+C.6,"normalization factor, n=4",pass
+C.6,"normalization factor, n=8",pass
+F.1,10000 ordered disjoint crossing brackets,pass
+F.1,mpmath index 1,pass
+F.1,mpmath index 2,pass
+F.1,mpmath index 10,pass
+F.1,mpmath index 50,pass
+F.1,mpmath index 100,pass
+F.1,mpmath index 1000,pass
+F.1,mpmath index 5000,pass
+F.1,mpmath index 10000,pass
+F.1,count to 100.0,pass
+F.1,count to 1000.0,pass
+F.1,count to 5000.0,pass
+F.1,count to 9878.0,pass
+F.1,explicit formula 10.5,pass
+F.1,explicit formula 19.5,pass
+F.1,explicit formula 38.5,pass
+F.1,explicit formula 76.5,pass
+F.1,explicit formula 150.5,pass
+F.1,explicit formula 295.5,pass
+F.1,explicit formula 581.5,pass
+F.1,explicit formula 1145.5,pass
+F.1,explicit formula 2253.5,pass
+F.1,explicit formula 4436.5,pass
+F.1,explicit formula 8733.5,pass
+F.1,explicit formula 17190.5,pass
+F.1,explicit formula 33838.5,pass
+F.1,explicit formula 66608.5,pass
+F.1,explicit formula 131113.5,pass
+F.1,explicit formula 258086.5,pass
+F.1,explicit formula 508021.5,pass
+F.1,explicit formula 1000000.5,pass
+F.1,explicit formula 1968419.5,pass
+F.1,explicit formula 3874675.5,pass
+F.1,explicit formula 7626985.5,pass
+F.1,explicit formula 15013107.5,pass
+F.1,explicit formula 29552092.5,pass
+F.1,explicit formula 58170913.5,pass
+F.1,explicit formula 99999999.5,pass
+E.1,plateau 1,pass
+E.1,plateau 2,pass
+E.1,plateau 3,pass
+E.1,plateau 4,pass
+E.1,plateau 5,pass
+E.1,plateau 6,pass
+E.1,plateau 7,pass
+E.1,plateau 8,pass
+E.1,plateau 9,pass
+E.1,plateau 10,pass
+E.2,reversible correction 16,pass
+E.2,reversible correction 25,pass
+E.2,reversible correction 100,pass
+E.2,reversible correction 1024,pass
+E.6,adjoint character counterexample,pass
+G.7,design p=2 N=2,pass
+G.7,design p=3 N=2,pass
+G.7,design p=5 N=2,pass
+G.7,design p=7 N=2,pass
+G.7,design p=11 N=2,pass
+G.7,fit replay N=2 s=1.4,pass
+G.7,fit replay N=2 s=1.6,pass
+G.7,fit replay N=2 s=1.8,pass
+G.7,fit replay N=2 s=2.0,pass
+G.7,fit replay N=2 s=2.2,pass
+G.7,fit replay N=2 s=2.4,pass
+G.7,fit replay N=2 s=2.6,pass
+G.7,fit replay N=2 s=3.0,pass
+G.7,fit replay N=2 s=4.0,pass
+G.7,design p=2 N=3,pass
+G.7,design p=3 N=3,pass
+G.7,design p=5 N=3,pass
+G.7,design p=7 N=3,pass
+G.7,design p=11 N=3,pass
+G.7,fit replay N=3 s=1.4,pass
+G.7,fit replay N=3 s=1.6,pass
+G.7,fit replay N=3 s=1.8,pass
+G.7,fit replay N=3 s=2.0,pass
+G.7,fit replay N=3 s=2.2,pass
+G.7,fit replay N=3 s=2.4,pass
+G.7,fit replay N=3 s=2.6,pass
+G.7,fit replay N=3 s=3.0,pass
+G.7,fit replay N=3 s=4.0,pass
+G.1,twisted finite tree trace 1,pass
+G.1,twisted finite tree trace 2,pass
+G.1,twisted finite tree trace 3,pass
+G.1,twisted finite tree trace 4,pass
+G.1,twisted finite tree trace 5,pass
+G.1,twisted finite tree trace 6,pass
+G.1,twisted finite tree trace 7,pass
+G.1,twisted finite tree trace 8,pass
+G.1,twisted finite tree trace 9,pass
+G.2,one-grid imaginary period,pass
+G.4,cancellation at s=1.3,pass
+G.4,cancellation at s=2.0,pass
+G.4,cancellation at s=3.0,pass
+F.3,all frozen statements match the packet,pass
+G.8,ordered permitted axiom records,pass
+A.2,finite SU(2) conditional partition beta=0.01,pass
+A.2,finite SU(2) conditional partition beta=1.0,pass
+A.2,finite SU(2) conditional partition beta=6.0,pass
+A.6,local diagonal average and IDS moment 2,pass
+A.6,local diagonal average and IDS moment 3,pass
+A.6,local diagonal average and IDS moment 4,pass
+C.4,"disjoint near-edge trial space, two-dimensional compression",pass
+D.1,log determinant vs 35 trace coefficients,pass
+D.2,resolvent and spectral derivative,pass
+D.3,finite untwisted pole at 1/q,pass
+D.5,second prime frequency fails first grid period,pass
+E.3,positive finite Gram form used as comparison only,pass
+E.4,local laboratory valencies p=2,pass
+E.4,local laboratory valencies p=3,pass
+E.4,local laboratory valencies p=5,pass
+E.4,local laboratory valencies p=7,pass
+E.4,local laboratory valencies p=11,pass
+E.5,escaping real zeros illustrate the need for a specified limit,pass
+E.7,decision table T1,pass
+E.7,decision table T2,pass
+E.7,decision table T3,pass
+E.7,decision table T4,pass
+F.2,complete group/volume/starting-state retained slices,pass
+F.4,every stored diagnostic has a description,pass
+F.5,"release prerequisites, sources, seed records and licenses",pass
+G.3,analytic continuation versus divergent series example,pass
+G.5,flat tree has zero closed reduced trace at all lengths by nilpotence,pass
+G.6,canonical collapsed factor at real test s=1.5,pass
+G.6,canonical collapsed factor at real test s=2.0,pass
+G.6,canonical collapsed factor at real test s=3.0,pass
+F.1,independent prime-power sum 10.5,pass
+F.1,independent prime-power sum 100.5,pass
+F.1,independent prime-power sum 1000.5,pass
+F.1,independent prime-power sum 10000.5,pass
+A.5,chain_su2_L12_b0.01_cold uncertainty replay,pass
+A.5,chain_su2_L12_b0.01_hot uncertainty replay,pass
+A.5,chain_su2_L12_b24_cold uncertainty replay,pass
+A.5,chain_su2_L12_b24_hot uncertainty replay,pass
+A.5,chain_su2_L12_b6_cold uncertainty replay,pass
+A.5,chain_su2_L12_b6_hot uncertainty replay,pass
+A.5,chain_su2_L16_b0.01_cold uncertainty replay,pass
+A.5,chain_su2_L16_b0.01_hot uncertainty replay,pass
+A.5,chain_su2_L16_b24_cold uncertainty replay,pass
+A.5,chain_su2_L16_b24_hot uncertainty replay,pass
+A.5,chain_su2_L16_b6_cold uncertainty replay,pass
+A.5,chain_su2_L16_b6_hot uncertainty replay,pass
+A.5,chain_su2_L8_b0.01_cold uncertainty replay,pass
+A.5,chain_su2_L8_b0.01_hot uncertainty replay,pass
+A.5,chain_su2_L8_b24_cold uncertainty replay,pass
+A.5,chain_su2_L8_b24_hot uncertainty replay,pass
+A.5,chain_su2_L8_b6_cold uncertainty replay,pass
+A.5,chain_su2_L8_b6_hot uncertainty replay,pass
+A.5,chain_su3_L12_b0.01_cold uncertainty replay,pass
+A.5,chain_su3_L12_b0.01_hot uncertainty replay,pass
+A.5,chain_su3_L12_b36_cold uncertainty replay,pass
+A.5,chain_su3_L12_b36_hot uncertainty replay,pass
+A.5,chain_su3_L12_b6_cold uncertainty replay,pass
+A.5,chain_su3_L12_b6_hot uncertainty replay,pass
+A.5,chain_su3_L16_b0.01_cold uncertainty replay,pass
+A.5,chain_su3_L16_b0.01_hot uncertainty replay,pass
+A.5,chain_su3_L16_b36_cold uncertainty replay,pass
+A.5,chain_su3_L16_b36_hot uncertainty replay,pass
+A.5,chain_su3_L16_b6_cold uncertainty replay,pass
+A.5,chain_su3_L16_b6_hot uncertainty replay,pass
+A.5,chain_su3_L8_b0.01_cold uncertainty replay,pass
+A.5,chain_su3_L8_b0.01_hot uncertainty replay,pass
+A.5,chain_su3_L8_b36_cold uncertainty replay,pass
+A.5,chain_su3_L8_b36_hot uncertainty replay,pass
+A.5,chain_su3_L8_b6_cold uncertainty replay,pass
+A.5,chain_su3_L8_b6_hot uncertainty replay,pass
+C.5,su2_L12_b0.01_cold alpha_rank_1_6,pass
+C.5,su2_L12_b0.01_cold alpha_rank_4_12,pass
+C.5,su2_L12_b0.01_hot alpha_rank_1_6,pass
+C.5,su2_L12_b0.01_hot alpha_rank_4_12,pass
+C.5,su2_L12_b24_cold alpha_rank_1_6,pass
+C.5,su2_L12_b24_cold alpha_rank_4_12,pass
+C.5,su2_L12_b24_hot alpha_rank_1_6,pass
+C.5,su2_L12_b24_hot alpha_rank_4_12,pass
+C.5,su2_L12_b6_cold alpha_rank_1_6,pass
+C.5,su2_L12_b6_cold alpha_rank_4_12,pass
+C.5,su2_L12_b6_hot alpha_rank_1_6,pass
+C.5,su2_L12_b6_hot alpha_rank_4_12,pass
+C.5,su2_L16_b0.01_cold alpha_rank_1_6,pass
+C.5,su2_L16_b0.01_cold alpha_rank_4_12,pass
+C.5,su2_L16_b0.01_hot alpha_rank_1_6,pass
+C.5,su2_L16_b0.01_hot alpha_rank_4_12,pass
+C.5,su2_L16_b24_cold alpha_rank_1_6,pass
+C.5,su2_L16_b24_cold alpha_rank_4_12,pass
+C.5,su2_L16_b24_hot alpha_rank_1_6,pass
+C.5,su2_L16_b24_hot alpha_rank_4_12,pass
+C.5,su2_L16_b6_cold alpha_rank_1_6,pass
+C.5,su2_L16_b6_cold alpha_rank_4_12,pass
+C.5,su2_L16_b6_hot alpha_rank_1_6,pass
+C.5,su2_L16_b6_hot alpha_rank_4_12,pass
+C.5,su2_L8_b0.01_cold alpha_rank_1_6,pass
+C.5,su2_L8_b0.01_cold alpha_rank_4_12,pass
+C.5,su2_L8_b0.01_hot alpha_rank_1_6,pass
+C.5,su2_L8_b0.01_hot alpha_rank_4_12,pass
+C.5,su2_L8_b24_cold alpha_rank_1_6,pass
+C.5,su2_L8_b24_cold alpha_rank_4_12,pass
+C.5,su2_L8_b24_hot alpha_rank_1_6,pass
+C.5,su2_L8_b24_hot alpha_rank_4_12,pass
+C.5,su2_L8_b6_cold alpha_rank_1_6,pass
+C.5,su2_L8_b6_cold alpha_rank_4_12,pass
+C.5,su2_L8_b6_hot alpha_rank_1_6,pass
+C.5,su2_L8_b6_hot alpha_rank_4_12,pass
+C.5,su3_L12_b0.01_cold alpha_rank_1_6,pass
+C.5,su3_L12_b0.01_cold alpha_rank_4_12,pass
+C.5,su3_L12_b0.01_hot alpha_rank_1_6,pass
+C.5,su3_L12_b0.01_hot alpha_rank_4_12,pass
+C.5,su3_L12_b36_cold alpha_rank_1_6,pass
+C.5,su3_L12_b36_cold alpha_rank_4_12,pass
+C.5,su3_L12_b36_hot alpha_rank_1_6,pass
+C.5,su3_L12_b36_hot alpha_rank_4_12,pass
+C.5,su3_L12_b6_cold alpha_rank_1_6,pass
+C.5,su3_L12_b6_cold alpha_rank_4_12,pass
+C.5,su3_L12_b6_hot alpha_rank_1_6,pass
+C.5,su3_L12_b6_hot alpha_rank_4_12,pass
+C.5,su3_L16_b0.01_cold alpha_rank_1_6,pass
+C.5,su3_L16_b0.01_cold alpha_rank_4_12,pass
+C.5,su3_L16_b0.01_hot alpha_rank_1_6,pass
+C.5,su3_L16_b0.01_hot alpha_rank_4_12,pass
+C.5,su3_L16_b36_cold alpha_rank_1_6,pass
+C.5,su3_L16_b36_cold alpha_rank_4_12,pass
+C.5,su3_L16_b36_hot alpha_rank_1_6,pass
+C.5,su3_L16_b36_hot alpha_rank_4_12,pass
+C.5,su3_L16_b6_cold alpha_rank_1_6,pass
+C.5,su3_L16_b6_cold alpha_rank_4_12,pass
+C.5,su3_L16_b6_hot alpha_rank_1_6,pass
+C.5,su3_L16_b6_hot alpha_rank_4_12,pass
+C.5,su3_L8_b0.01_cold alpha_rank_1_6,pass
+C.5,su3_L8_b0.01_cold alpha_rank_4_12,pass
+C.5,su3_L8_b0.01_hot alpha_rank_1_6,pass
+C.5,su3_L8_b0.01_hot alpha_rank_4_12,pass
+C.5,su3_L8_b36_cold alpha_rank_1_6,pass
+C.5,su3_L8_b36_cold alpha_rank_4_12,pass
+C.5,su3_L8_b36_hot alpha_rank_1_6,pass
+C.5,su3_L8_b36_hot alpha_rank_4_12,pass
+C.5,su3_L8_b6_cold alpha_rank_1_6,pass
+C.5,su3_L8_b6_cold alpha_rank_4_12,pass
+C.5,su3_L8_b6_hot alpha_rank_1_6,pass
+C.5,su3_L8_b6_hot alpha_rank_4_12,pass
+F.4,"all 44 targets have a tagged proof, example, input or record check",pass

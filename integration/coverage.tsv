@@ -1,0 +1,45 @@
+Target	Treatment	Scope in the integrated paper
+A.1	Finite-law derivation	The Wilson density and Haar change of variables specify a canonical version at every retained field. The Hamiltonian vacuum requires a separate continuous-time limit.
+A.2	Infinite-volume application	The DLR passage uses compactness, stationary subsequences and a continuous finite specification. The general Lean limit lemma takes its convergence inputs explicitly.
+A.3	Finite-energy estimate	Uniformity is in the exterior links of the finite Euclidean specification. A prescribed coarse product can exclude the chosen patch.
+A.4	Comparison estimate	The explicit row bound supplies the strong-coupling application. The summed path inequality is the portion checked by the paper's Lean declaration.
+A.5	Sampling protocol	The resampling balance argument and its finite-state formal analogue are distinct from equilibration of the short recorded chains.
+A.6	Spectral limit	Polynomial tests suffice on the real adjacency spectrum. The irregular planar eigenvalue law requires additional logarithmic-potential control.
+B.1	Trace and product derivation	The holonomy of a repeated primitive is a matrix power. Oriented primitives are counted modulo rotation.
+B.2	Determinant derivation	The unitary reversal is an involution. The determinant reduction can be extended through the exceptional parameter values by cancellation.
+B.3	Fixed-graph criterion	Poles of the finite trace resolvent carry algebraic multiplicity. Known trivial modes require explicit subtraction if that convention is used.
+B.4	Counterexample	The two reflecting intervals give a logical counterexample for general fibre laws. Their law is explicitly chosen.
+B.5	Large-rank comparison	The fixed-base limit uses strong asymptotic freeness. The sign of the finite-rank edge fluctuation remains undetermined.
+B.6	Boundary calculation	The Schur product extends polynomially. The positive orbit vector certifies the scalar radius in the open three-by-three-by-three box.
+C.1	Cycle-counting estimate	The companion divides both sides by the number of oriented links. Multiply its exterior measure and both sides by that number to recover the main text.
+C.2	Two-link spectral window	The upper endpoint at 36 can carry an atom. Straight blocked products do not determine the turning paths.
+C.3	Trial calculation	The patch tolerance bounds the covariant test energy. The formal optimization starts with the trial inequality as a premise.
+C.4	Rare-region application	Patch positivity is for the full finite-coupling Euclidean law. The packing and moment implications retain their stated hypotheses in Lean.
+C.5	One-sided lower bound	The packing argument gives a lower bound with a logarithmic loss. The matching tail and a sharp exponent remain open.
+C.6	Conditional variance estimate	Here the statistic is divided by the number of undirected links. The interacting Poincaré bound is a premise; the free certificate cannot supply it.
+C.7	Conditional windows and finite test	The length windows assume a uniform variance constant. The pinned Haar experiment uses independent samples at zero coupling.
+D.1	Analytic germ	Take the logarithm for each field with its branch fixed at zero before averaging. The power series is initially controlled inside the disk of radius 1/q.
+D.2	Continuation domain	The derivative has a resolvent representation off the reciprocal support. A single-valued logarithm needs the periods to vanish.
+D.3	Cubic-law application	The singularity at the positive radius uses exterior positive mass and Pringsheim's theorem. It concerns the cubic limit of the full Euclidean law.
+D.4	Regular reciprocity	The scalar quadratic and the full vertex determinant have compatible reciprocity. Variable boundary degrees require the separate Schur formula.
+D.5	Frequency obstruction	A single prime degree supplies one logarithmic frequency grid. A free auxiliary factor could carry other frequencies.
+E.1	Staircase obstruction	A positive relative separation within one plateau and the ordinary prime number theorem rule out a uniform sublinear error.
+E.2	Error equivalence	The correction must already have the specified order of growth. The unsolved Wilson coefficient-discrepancy estimate is an additional premise.
+E.3	Conditional research route	A rich test class, a gauge-to-arithmetic map, and agreement of the Weil forms including the archimedean contribution are required.
+E.4	Conditional research route	A degree and a choice of faces define a graph model. Identification with arithmetic Hecke data requires independent representation-theoretic input.
+E.5	Conditional research route	Passing zero exclusion to a limit requires analytic convergence and a nonzero limiting function. The arithmetic scaling model is unspecified.
+E.6	Counterexample and open identification	The fundamental trace fails to determine a central law. A correspondence with Frobenius classes remains open.
+E.7	Comparison of proposals	The comparison table records where each route loses information and which arithmetic identification it would require.
+F.1	Finite arithmetic evidence	The sieve and finite zero truncations are reproducible. The bracket endpoints are floating-point data and carry no rigorous sign enclosures.
+F.2	Finite gauge evidence	Retained hot and cold chains are separate. Their measured discrepancy, the Ritz residuals and the fitted tail slopes have different uncertainty sources.
+F.3	Formal evidence	Seventeen locked exercise theorems complement the 69 paper results. The records in this edition come from local Lean runs.
+F.4	Numerical replay	Every exercise target has tagged checks. Passing them verifies the recorded finite assertions with their specified tolerances.
+F.5	Release record	Both source archives and their original manifests are retained. The new combined manifest also covers the revised publication.
+G.1	Local-limit obstruction	Fix the prime and the walk length before taking the graph limit. Bad-ball density controls the normalized trace for all unitary fields.
+G.2	Continuation and periodicity	A vanishing analytic germ continues as zero on a connected domain. Stronger exclusion claims require the stated restrictions on the prefactor.
+G.3	Conditional analytic continuation	Uniqueness continues the sum of the series. Convergence of the individual prime contributions on a larger domain is independent.
+G.4	Coefficient identity	Subtracting the pole removes the linear arithmetic mass from the logarithmic derivative. With the chosen tree limit all local coefficients vanish.
+G.5	Geometric obstruction	Cubic near-flat patches and regular tree balls have different boundary-to-volume behavior. Their graph limits are taken separately.
+G.6	Conditional zero exclusion	A constructed nonvanishing factorization suffices. The canonical reverse choice uses the regularized arithmetic zeta function itself.
+G.7	Finite fit	The chosen faces, H equal to one and the held-out values define this five-prime experiment. They do not determine an infinite Euler product.
+G.8	Arithmetic implication	The paper proves the implication for the ordinary Chebyshev function. Establishing its Wilson matching premise would require new mathematics.

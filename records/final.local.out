@@ -1,0 +1,281 @@
+WilsonPaper.haarBlocking.{u_1} {G : Type u_1} [Group G] [MeasurableSpace G] [MeasurableMul₂ G]
+  (μ : MeasureTheory.Measure G) [MeasureTheory.SFinite μ] [μ.IsMulLeftInvariant] :
+  MeasureTheory.MeasurePreserving (fun z => (z.1, z.1 * z.2)) (μ.prod μ) (μ.prod μ)
+'WilsonPaper.haarBlocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.conditionalDisintegration.{u_1, u_2} {V : Type u_1} {W : Type u_2} [MeasurableSpace V] [MeasurableSpace W]
+  (μ : MeasureTheory.Measure V) (ν : MeasureTheory.Measure W) [MeasureTheory.SFinite μ] [MeasureTheory.SFinite ν]
+  (f h : V × W → ℝ) (hi : MeasureTheory.Integrable (fun z => h z * f z) (μ.prod ν))
+  (hz : ∀ (v : V), ∫ (w : W), f (v, w) ∂ν ≠ 0) :
+  ∫ (v : V), ((∫ (w : W), h (v, w) * f (v, w) ∂ν) / ∫ (w : W), f (v, w) ∂ν) * ∫ (w : W), f (v, w) ∂ν ∂μ =
+    ∫ (z : V × W), h z * f z ∂μ.prod ν
+'WilsonPaper.conditionalDisintegration' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.compactDLRLimit.{u_1, u_2} {S : Type u_1} {I : Type u_2} [TopologicalSpace S] [SeqCompactSpace S]
+  (laws : ℕ → S) (defect : I → S → ℝ) (hc : ∀ (i : I), Continuous (defect i))
+  (hloc : ∀ (i : I), ∀ᶠ (n : ℕ) in Filter.atTop, defect i (laws n) = 0) :
+  ∃ s, (∃ k, StrictMono k ∧ Filter.Tendsto (laws ∘ k) Filter.atTop (nhds s)) ∧ ∀ (i : I), defect i s = 0
+'WilsonPaper.compactDLRLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.patchProbability.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (w : X → ℝ) (hw : MeasureTheory.Integrable w μ) (s : Set X) (l : ℝ)
+  (hl : 0 < l) (hlo : ∀ (x : X), l ≤ w x) (hhi : ∀ (x : X), w x ≤ 1) :
+  l * μ.real s ≤ (∫ (x : X) in s, w x ∂μ) / ∫ (x : X), w x ∂μ
+'WilsonPaper.patchProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.dobrushinDecay (d β : ℝ) (ell : ℕ) (ha : 0 ≤ 24 * (d - 1) * β) (hsmall : 24 * (d - 1) * β < 1)
+  (influence : ℕ → ℝ) (hpath : ∀ (j : ℕ), 0 ≤ influence j ∧ influence j ≤ (24 * (d - 1) * β) ^ (ell + j)) :
+  ∑' (j : ℕ), influence j ≤ (24 * (d - 1) * β) ^ ell / (1 - 24 * (d - 1) * β)
+'WilsonPaper.dobrushinDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.heatBathBalance.{u_1} {X : Type u_1} (weight : X → ℝ) (Z : ℝ) (x y : X) :
+  weight x * (weight y / Z) = weight y * (weight x / Z)
+'WilsonPaper.heatBathBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.finiteHeatBath.{u_1} {X : Type u_1} [Fintype X] (w f : X → ℝ) (z : ℝ) (hz : z ≠ 0) (norm : ∑ x, w x = z) :
+  ∑ x, w x / z * ∑ y, w y / z * f y = ∑ y, w y / z * f y
+'WilsonPaper.finiteHeatBath' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.densityOfStatesTest (value : ℕ → ℝ) (limit : ℝ)
+  (approx :
+    ∀ (ε : ℝ),
+      0 < ε → ∃ v b, Filter.Tendsto v Filter.atTop (nhds b) ∧ (∀ (n : ℕ), |value n - v n| ≤ ε) ∧ |b - limit| ≤ ε) :
+  Filter.Tendsto value Filter.atTop (nhds limit)
+'WilsonPaper.densityOfStatesTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.hashimotoWalks.{u_1} {E : Type u_1} [Fintype E] [DecidableEq E] (B : Matrix E E ℂ) (n : ℕ) :
+  (B ^ n).trace = ∑ e, WilsonPaper.walkSum B n e e
+'WilsonPaper.hashimotoWalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.primitiveRootMultiplicity.{u_1, u_2} {P : Type u_1} {X : Type u_2} [Fintype P] [Fintype X] (d : P → ℕ)
+  (root : X ≃ (p : P) × Fin (d p)) (w : P → ℂ) : ∑ x, w (root x).fst = ∑ p, ↑(d p) * w p
+'WilsonPaper.primitiveRootMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.gaugeCovariance.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {M : Type u_3} [DecidableEq V] [DecidableEq E]
+  [MonoidWithZero M] (tail head : E → V) (rev : E → E) (U : E → M) (g : V → Mˣ) (e f : E) :
+  WilsonPaper.hashimotoBlock tail head rev (fun x => ↑(g (tail x)) * U x * ↑(g (head x))⁻¹) e f =
+    ↑(g (tail e)) * WilsonPaper.hashimotoBlock tail head rev U e f * ↑(g (tail f))⁻¹
+'WilsonPaper.gaugeCovariance' depends on axioms: [propext]
+WilsonPaper.bassElimination.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [Fintype V] [DecidableEq E]
+  [DecidableEq V] (P Q : Matrix E E ℂ) (X : Matrix E V ℂ) (Y : Matrix V E ℂ) (c : ℂ) (hc : c ≠ 0) (h : P * Q = c • 1) :
+  c ^ Fintype.card V * (P - X * Y).det = P.det * (c • 1 - Y * (Q * X)).det
+'WilsonPaper.bassElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.reversalProduct.{u_1} {E : Type u_1} [Fintype E] [DecidableEq E] (J : Matrix E E ℂ) (u : ℂ)
+  (hJ : J * J = 1) : (1 + u • J) * (1 - u • J) = (1 - u ^ 2) • 1
+'WilsonPaper.reversalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.nonrealBassRoots (z : ℂ) (a q : ℝ) (h : z * z - ↑a * z + ↑q = 0) (hi : z.im ≠ 0) : Complex.normSq z = q
+'WilsonPaper.nonrealBassRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.exteriorBand (R a : ℝ) (hR : 0 < R) : 2 * R < a ↔ ∃ b, R < b ∧ b ^ 2 - a * b + R ^ 2 = 0
+'WilsonPaper.exteriorBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.oppositeHolonomies :
+  (∃ a b, a ^ 2 + b ^ 2 = 1 ∧ (a - b) ^ 2 + (a - b) ^ 2 = 0) ∧
+    ∀ (a b : ℝ), a ^ 2 + b ^ 2 = 1 → (a - b) ^ 2 + (a + b) ^ 2 = 2
+'WilsonPaper.oppositeHolonomies' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.strictEdgeNotForced (edge : ℝ) :
+  (∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, edge + 1 / (↑n + 1) < edge + ε) ∧
+    ∀ (n : ℕ), edge < edge + 1 / (↑n + 1)
+'WilsonPaper.strictEdgeNotForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.boundarySchur.{u_1, u_2} {E : Type u_1} {O : Type u_2} [Fintype E] [Fintype O] [DecidableEq E]
+  [DecidableEq O] (D : Matrix E E ℂ) (T : Matrix E O ℂ) (S : Matrix O E ℂ) (H : Matrix O O ℂ) [Invertible H] :
+  (Matrix.fromBlocks D T S H).det = H.det * (D - T * ⅟H * S).det
+'WilsonPaper.boundarySchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.openCubeEigenvector :
+  have t := √10;
+  0 < t ∧
+    t * (5 * t / 16) = 2 * (5 / 4) + 5 / 8 ∧
+      t * (5 / 4) = t / 2 + 3 * (t / 4) ∧
+        t * (t / 2) = 5 ∧ t * (5 / 8) = 2 * (5 * t / 16) ∧ t * (t / 4) = 5 / 4 + 2 * (5 / 8) ∧ t = 4 * (t / 4)
+'WilsonPaper.openCubeEigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.positiveRowBound.{u_1} {I : Type u_1} [Fintype I] [Nonempty I] (A : I → I → ℝ) (v : I → ℝ) (w : I → ℂ)
+  (t : ℝ) (z : ℂ) (pos : ∀ (i : I), 0 < v i) (nonneg : ∀ (i j : I), 0 ≤ A i j) (nz : ∃ i, w i ≠ 0)
+  (rows : ∀ (i : I), ∑ j, A i j * v j = t * v i) (eig : ∀ (i : I), z * w i = ∑ j, ↑(A i j) * w j) : ‖z‖ ≤ t
+'WilsonPaper.positiveRowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.shorterCycleBound (R : ℝ) (hR : 1 < R) (n : ℕ) :
+  ∑ j ∈ Finset.range (n / 2), (R ^ 2) ^ (j + 1) ≤ R ^ 2 / (R ^ 2 - 1) * R ^ n
+'WilsonPaper.shorterCycleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.exteriorCycleEstimate.{u_1} {I : Type u_1} (bulk : Finset I) (z : I → ℂ) (R : ℝ) (hR : 1 < R) (n : ℕ)
+  (hn : 0 < n) (S M rep : ℂ) (D : ℝ) (hD : 0 ≤ D) (hc : ↑bulk.card ≤ D) (hb : ∀ i ∈ bulk, ‖z i‖ ≤ R)
+  (htrace : ↑n * (S - M) = ∑ i ∈ bulk, z i ^ n - rep)
+  (hreps : ‖rep‖ ≤ D * ∑ j ∈ Finset.range (n / 2), (R ^ 2) ^ (j + 1)) :
+  ‖S - M‖ ≤ (1 + R ^ 2 / (R ^ 2 - 1)) * D * R ^ n / ↑n
+'WilsonPaper.exteriorCycleEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.conditionalExteriorLaw.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [Fintype I]
+  (μ : MeasureTheory.Measure X) (eig : I → X → ℂ) (hm : ∀ (i : I), Measurable (eig i)) (O : Set ℂ)
+  (hO : MeasurableSet O) (α : ENNReal) (φ : ℂ → ENNReal) (hφ : Measurable φ) :
+  ∫⁻ (z : ℂ), φ z ∂α • ∑ i, (MeasureTheory.Measure.map (eig i) μ).restrict O =
+    α * ∑ i, ∫⁻ (x : X), O.indicator φ (eig i x) ∂μ
+'WilsonPaper.conditionalExteriorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.conditionalCycleAverage.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (S M : X → ℂ) (hS : MeasureTheory.Integrable S μ)
+  (hM : MeasureTheory.Integrable M μ) (c : ℝ) (bound : ∀ᵐ (x : X) ∂μ, ‖S x - M x‖ ≤ c) :
+  ‖∫ (x : X), S x ∂μ - ∫ (x : X), M x ∂μ‖ ≤ c
+'WilsonPaper.conditionalCycleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.twoLinkRoot (t q : ℝ) (hq : 0 < q) (ht : 4 * q < t) :
+  have b := (√t + √(t - 4 * q)) / 2;
+  √q < b ∧ b ^ 2 - √t * b + q = 0
+'WilsonPaper.twoLinkRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.patchRayleigh (R ε ev : ℝ) (hR : 0 < R) (he : 0 < ε) (hsize : 1 ≤ ε * (R + 1) ^ 2) (hflat : ε * R ^ 2 ≤ 4)
+  (htrial : ev ≤ 6 * Real.pi ^ 2 / (R + 1) ^ 2 + 6 * (2 * R * ε) ^ 2) : ev ≤ (6 * Real.pi ^ 2 + 96) * ε
+'WilsonPaper.patchRayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.patchMass.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (count modes : X → ℝ) (hci : MeasureTheory.Integrable count μ)
+  (hmi : MeasureTheory.Integrable modes μ) (M : ℝ) (hM : 0 < M) (p : ℝ) (hp : 0 < p)
+  (hcount : p ≤ ∫ (x : X), count x ∂μ) (hpack : ∀ (x : X), count x ≤ modes x) :
+  0 < p / M ∧ p / M ≤ (∫ (x : X), modes x ∂μ) / M
+'WilsonPaper.patchMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.evenMomentObstruction (signal : ℕ → ℝ) (a b c K : ℝ) (ha : 0 < a) (hab : a < b) (hc : 0 < c)
+  (h : ∀ (n : ℕ), c * b ^ n - K * a ^ n ≤ signal n) :
+  Filter.Tendsto (fun n => signal n / a ^ n) Filter.atTop Filter.atTop
+'WilsonPaper.evenMomentObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.rareRegionLogBound (mass cost volumeCost : ℝ) (h : Real.exp (-cost) / Real.exp volumeCost ≤ mass) :
+  -(cost + volumeCost) ≤ Real.log mass
+'WilsonPaper.rareRegionLogBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.fibreVariance (m n : ℕ) (hm : 0 < m) (q x c : ℝ) (hx : 0 ≤ x) (hc : 0 < c) (v : ℝ) (energy : Fin m → ℝ)
+  (hp : v ≤ x / c * ∑ i, energy i) (hb : ∀ (i : Fin m), energy i ≤ 8 * ↑n ^ 2 * q ^ (2 * n - 1) / ↑m ^ 2) :
+  v ≤ 8 * x / c * ↑n ^ 2 * q ^ (2 * n - 1) / ↑m
+'WilsonPaper.fibreVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.sameGapDifferentMeans (p a b κ : ℝ) :
+  have m := WilsonPaper.twoPointMean p a b;
+  have u := κ * (a - m);
+  have v := κ * (b - m);
+  WilsonPaper.twoPointMean p u v = 0 ∧
+    WilsonPaper.twoPointMean p (a * u) (b * v) = κ * (p * (1 - p) * (a - b) ^ 2) ∧
+      WilsonPaper.twoPointMean p ((a - m) ^ 2) ((b - m) ^ 2) = p * (1 - p) * (a - b) ^ 2 ∧
+        WilsonPaper.twoPointMean p 0 1 = p
+'WilsonPaper.sameGapDifferentMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.concentrationWindow (err : ℕ → ℝ) (K h : ℝ) (hh : 1 < h)
+  (hb : ∀ (n : ℕ), 0 ≤ err n ∧ err n ≤ K * (↑n ^ 2 / h ^ n)) : Filter.Tendsto err Filter.atTop (nhds 0)
+'WilsonPaper.concentrationWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.quenchedLogSummable (a : ℕ → ℂ) (q : ℝ) (hq : 0 ≤ q) (u : ℂ) (h : q * ‖u‖ < 1)
+  (ha : ∀ (k : ℕ), ‖a k‖ ≤ q ^ (k + 1)) : Summable fun k => a k * u ^ (k + 1) / (↑k + 1)
+'WilsonPaper.quenchedLogSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.integratedResolvent (μ : MeasureTheory.Measure ℂ) (u : ℂ) (V : Set ℂ) (hV : V ∈ nhds u) (F : ℂ → ℂ → ℂ)
+  (bound : ℂ → ℝ) (hm : ∀ᶠ (w : ℂ) in nhds u, MeasureTheory.AEStronglyMeasurable (F w) μ)
+  (hi : MeasureTheory.Integrable (F u) μ) (hd : ∀ᵐ (z : ℂ) ∂μ, ∀ w ∈ V, HasDerivAt (fun t => F t z) (z / (1 - w * z)) w)
+  (hb : ∀ᵐ (z : ℂ) ∂μ, ∀ w ∈ V, ‖z / (1 - w * z)‖ ≤ bound z) (hbi : MeasureTheory.Integrable bound μ) :
+  HasDerivAt (fun w => ∫ (z : ℂ), F w z ∂μ) (∫ (z : ℂ), z / (1 - u * z) ∂μ) u
+'WilsonPaper.integratedResolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.exteriorSeriesDiverges (a : ℕ → ℝ) (s u mass : ℝ) (hs : 0 < s) (hu : 0 < u) (hm : 0 < mass) (h : 1 < s * u)
+  (hl : ∀ (n : ℕ), mass * s ^ n ≤ a n) : ¬Summable fun n => a n * u ^ n / ↑n
+'WilsonPaper.exteriorSeriesDiverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.regularReciprocity.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (A : Matrix V V ℂ) (q u : ℂ)
+  (hq : q ≠ 0) (hu : u ≠ 0) :
+  (1 - u • A + (q * u ^ 2) • 1).det =
+    (q * u ^ 2) ^ Fintype.card V * (1 - (1 / (q * u)) • A + (q * (1 / (q * u)) ^ 2) • 1).det
+'WilsonPaper.regularReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.separatePrimeGrids (p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hne : p ≠ q) (a b : ℕ) (ha : 0 < a) :
+  p ^ a ≠ q ^ b
+'WilsonPaper.separatePrimeGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.geometricGridPeriod (q : ℝ) (hq : 1 < q) (s : ℂ) :
+  Complex.exp (-(s - 2 * ↑Real.pi * Complex.I / ↑(Real.log q)) * ↑(Real.log q)) = Complex.exp (-s * ↑(Real.log q))
+'WilsonPaper.geometricGridPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.arithmeticPlateau (q t : ℝ) (hq : 1 < q) (ht : 1 < t) (htq : t < q) (y : ℕ → ℝ) :
+  ¬(Filter.Tendsto (fun n => (Chebyshev.psi (q ^ n) - y n) / q ^ n) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun n => (Chebyshev.psi (t * q ^ n) - y n) / q ^ n) Filter.atTop (nhds 0))
+'WilsonPaper.arithmeticPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.arithmeticCorrection (w : ℝ → ℝ) (ε : ℝ) (hε : 0 ≤ ε) (hw : w =O[Filter.atTop] fun x => x ^ (1 / 2)) :
+  ((fun x => Chebyshev.psi x - (x + w x)) =O[Filter.atTop] fun x => x ^ (1 / 2 + ε)) ↔
+    (fun x => Chebyshev.psi x - x) =O[Filter.atTop] fun x => x ^ (1 / 2 + ε)
+'WilsonPaper.arithmeticCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.weightedTransferToPsi (a : ℕ → ℝ) (x boundA boundB : ℝ)
+  (cycles : |∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, a n - x| ≤ boundA)
+  (matching : |∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, (ArithmeticFunction.vonMangoldt n - a n)| ≤ boundB) :
+  |Chebyshev.psi x - x| ≤ boundA + boundB
+'WilsonPaper.weightedTransferToPsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.weilFormTransfer.{u_1, u_2} {T : Type u_1} {Ω : Type u_2} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  (Q : T → ℝ) (image : T → Ω → ℂ) (identify : ∀ (f : T), Q f = ∫ (x : Ω), ‖image f x‖ ^ 2 ∂μ)
+  (criterion : (∀ (f : T), 0 ≤ Q f) → RiemannHypothesis) : RiemannHypothesis
+'WilsonPaper.weilFormTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.arbitrarySquareTransport.{u_1} {G : Type u_1} [Group G] (a b c h : G) : ∃! d, a * b⁻¹ * c * d⁻¹ = h
+'WilsonPaper.arbitrarySquareTransport' depends on axioms: [propext]
+WilsonPaper.zeroExclusionLimit {D : Set ℂ} (f : ℕ → ℂ → ℂ) (F : ℂ → ℂ)
+  (hlim : ∀ z ∈ D, Filter.Tendsto (fun n => f n z) Filter.atTop (nhds (F z)))
+  (floor : ∀ z ∈ D, ∃ δ, 0 < δ ∧ ∀ᶠ (n : ℕ) in Filter.atTop, δ ≤ ‖f n z‖) (z : ℂ) : z ∈ D → F z ≠ 0
+'WilsonPaper.zeroExclusionLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.characterSeparation :
+  have a := !![Complex.I, 0; 0, -Complex.I];
+  have e := 1;
+  a.det = 1 ∧
+    a.conjTranspose * a = 1 ∧
+      a.trace = (e.trace + (-e).trace) / 2 ∧
+        Complex.normSq a.trace - 1 ≠ (Complex.normSq e.trace - 1 + (Complex.normSq (-e).trace - 1)) / 2
+'WilsonPaper.characterSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.decoderLowerBound.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (observable : X → Y) (target : X → ℝ)
+  (decode : Y → ℝ) (x y : X) (hsame : observable x = observable y) :
+  |target x - target y| / 2 ≤ max |target x - decode (observable x)| |target y - decode (observable y)|
+'WilsonPaper.decoderLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.bracketCertificate.{u_1} {I : Type u_1} (Z : ℝ → ℝ) (hZ : Continuous Z) (lo hi : I → ℝ)
+  (order : ∀ (i : I), lo i ≤ hi i) (signs : ∀ (i : I), min (Z (lo i)) (Z (hi i)) ≤ 0 ∧ 0 ≤ max (Z (lo i)) (Z (hi i)))
+  (disjoint : ∀ (i j : I), i ≠ j → Disjoint (Set.Icc (lo i) (hi i)) (Set.Icc (lo j) (hi j))) :
+  ∃ root, Function.Injective root ∧ ∀ (i : I), root i ∈ Set.Icc (lo i) (hi i) ∧ Z (root i) = 0
+'WilsonPaper.bracketCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.exactChebyshevCheck : Chebyshev.psi 10 = Real.log 2520 ∧ Chebyshev.psi (10 ^ 8) = Real.log ↑(10 ^ 8).lcmUpto
+'WilsonPaper.exactChebyshevCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.hotColdDiscrepancy (hot cold : ℝ) (hh : |hot - 0.5408| ≤ 5e-5) (hc : |cold - 0.5976| ≤ 5e-5) :
+  567e-4 ≤ cold - hot ∧ cold - hot ≤ 569e-4
+'WilsonPaper.hotColdDiscrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.declarationAndProofExact.{u_1, u_2} {T : Type u_1} {P : Type u_2} {a b : T × P} :
+  a = b ↔ a.1 = b.1 ∧ a.2 = b.2
+'WilsonPaper.declarationAndProofExact' does not depend on any axioms
+WilsonPaper.completeTaggedReplay.{u_1} {T : Type u_1} (tag : Fin 451 → T) (ok : Fin 451 → Prop)
+  (covers : Function.Surjective tag) (passes : ∀ (i : Fin 451), ok i) (t : T) :
+  (∃ i, tag i = t) ∧ ∀ (i : Fin 451), tag i = t → ok i
+'WilsonPaper.completeTaggedReplay' does not depend on any axioms
+WilsonPaper.archiveIntegrity.{u_1, u_2, u_3} {K : Type u_1} {B : Type u_2} {H : Type u_3} (source copy : K → B)
+  (hash : B → H) (manifest : ∀ (k : K), hash (source k) = hash (copy k))
+  (uniqueOnPair : ∀ (k : K), Set.InjOn hash {source k, copy k}) : source = copy
+'WilsonPaper.archiveIntegrity' depends on axioms: [propext, Quot.sound]
+WilsonPaper.treeTraceBound.{u_1, u_2} {E : Type u_1} {W : Type u_2} [Fintype E] (bad : Finset E) (walks : E → Finset W)
+  (weight : E → W → ℂ) (P : ℕ) (tree : ∀ e ∉ bad, walks e = ∅) (count : ∀ e ∈ bad, (walks e).card ≤ P)
+  (unitary : ∀ (e : E), ∀ w ∈ walks e, ‖weight e w‖ ≤ 1) : ‖∑ e, ∑ w ∈ walks e, weight e w‖ ≤ ↑bad.card * ↑P
+'WilsonPaper.treeTraceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.vanishingLocalLog (f : ℕ → ℕ → ℂ) (b : ℕ → ℕ → ℝ) (v : ℝ) (hv : 0 ≤ v) (hv' : v < 1)
+  (bmax : ∀ (j n : ℕ), b j n ≤ 1) (blim : ∀ (n : ℕ), Filter.Tendsto (fun j => b j n) Filter.atTop (nhds 0))
+  (bound : ∀ (j n : ℕ), ‖f j n‖ ≤ v ^ (n + 1) * b j n) :
+  Filter.Tendsto (fun j => ∑' (n : ℕ), f j n) Filter.atTop (nhds 0)
+'WilsonPaper.vanishingLocalLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.vanishedGerm {U : Set ℂ} (hU : IsPreconnected U) (s : ℂ) (hs : s ∈ U) (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L U)
+  (germ : L =ᶠ[nhds s] fun x => 0) (z : ℂ) : z ∈ U → L z = 0
+'WilsonPaper.vanishedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.continuationOfSum {U : Set ℂ} (hU : IsPreconnected U) (s : ℂ) (hs : s ∈ U) (f : ℕ → ℂ → ℂ) (L K : ℂ → ℂ)
+  (hL : AnalyticOnNhd ℂ L U) (hK : AnalyticOnNhd ℂ K U) (sumL : ∀ᶠ (z : ℂ) in nhds s, HasSum (fun n => f n z) (L z))
+  (sumK : ∀ᶠ (z : ℂ) in nhds s, HasSum (fun n => f n z) (K z)) : Set.EqOn L K U
+'WilsonPaper.continuationOfSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.logarithmicTransfer (H L : ℂ → ℂ) (s : ℂ) (hs : s ≠ 1) (hz : riemannZeta s ≠ 0) (hn : H s ≠ 0)
+  (hd : DifferentiableAt ℂ H s) (hl : DifferentiableAt ℂ L s)
+  (matchGerm : (fun z => (z - 1) * riemannZeta z) =ᶠ[nhds s] fun z => H z * Complex.exp (L z)) :
+  -deriv L s = -deriv riemannZeta s / riemannZeta s - 1 / (s - 1) + deriv H s / H s
+'WilsonPaper.logarithmicTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.treeBoundary (d v b : ℤ) (count : d * v = 2 * (v - 1) + b) : b = (d - 2) * v + 2
+'WilsonPaper.treeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.regularizedEntire : Differentiable ℂ WilsonPaper.regularizedZeta
+'WilsonPaper.regularizedEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.independentFactor (H L : ℂ → ℂ) (hH : AnalyticOnNhd ℂ H WilsonPaper.rightHalf)
+  (hL : AnalyticOnNhd ℂ L WilsonPaper.rightHalf) (hn : ∀ z ∈ WilsonPaper.rightHalf, H z ≠ 0)
+  (matchAtRight : ∀ (z : ℂ), 1 < z.re → WilsonPaper.regularizedZeta z = H z * Complex.exp (L z)) (z : ℂ) :
+  z ∈ WilsonPaper.rightHalf → WilsonPaper.regularizedZeta z ≠ 0
+'WilsonPaper.independentFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.finiteFitResidual (target fit : ℝ) (ht : |target - 1.177722| ≤ 5e-7) (hf : |fit - 4e-6| ≤ 5e-7) :
+  1.177717 ≤ target - fit ∧ target - fit ≤ 1.177719
+'WilsonPaper.finiteFitResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.zeroExclusionIffRH : (∀ s ∈ WilsonPaper.rightHalf, WilsonPaper.regularizedZeta s ≠ 0) ↔ RiemannHypothesis
+'WilsonPaper.zeroExclusionIffRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.factorTransferIffRH :
+  (∃ H L,
+      AnalyticOnNhd ℂ H WilsonPaper.rightHalf ∧
+        AnalyticOnNhd ℂ L WilsonPaper.rightHalf ∧
+          (∀ z ∈ WilsonPaper.rightHalf, H z ≠ 0) ∧
+            ∀ (z : ℂ), 1 < z.re → WilsonPaper.regularizedZeta z = H z * Complex.exp (L z)) ↔
+    RiemannHypothesis
+'WilsonPaper.factorTransferIffRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.mellinErrorAnalytic (bound : WilsonPaper.PsiError) :
+  AnalyticOnNhd ℂ (fun s => mellin WilsonPaper.cutError (-s)) WilsonPaper.rightHalf
+'WilsonPaper.mellinErrorAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.arithmeticMellinIdentity (s : ℂ) (hs : 1 < s.re) :
+  -deriv riemannZeta s / riemannZeta s = s * (1 / (s - 1) + mellin WilsonPaper.cutError (-s))
+'WilsonPaper.arithmeticMellinIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.analyticODEExclusion (F H : ℂ → ℂ) (U : Set ℂ) (hU : IsOpen U) (conn : IsPreconnected U)
+  (hf : AnalyticOnNhd ℂ F U) (hh : AnalyticOnNhd ℂ H U) (ode : ∀ z ∈ U, deriv F z = H z * F z) (b : ℂ) (hb : b ∈ U)
+  (hn : F b ≠ 0) (s : ℂ) : s ∈ U → F s ≠ 0
+'WilsonPaper.analyticODEExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.squareRootPsiRequiresRH (bound : WilsonPaper.PsiError) : RiemannHypothesis
+'WilsonPaper.squareRootPsiRequiresRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.logarithmicSquareRootRequiresRH
+  (h : (fun x => Chebyshev.psi x - x) =O[Filter.atTop] fun x => x ^ (1 / 2) * Real.log x ^ 2) : RiemannHypothesis
+'WilsonPaper.logarithmicSquareRootRequiresRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPaper.wilsonTransferNecessity (a : ℕ → ℝ) (err : ℝ → ℝ)
+  (hscale : err =O[Filter.atTop] fun x => x ^ (1 / 2) * Real.log x ^ 2)
+  (hcycle : ∀ᶠ (x : ℝ) in Filter.atTop, |∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, a n - x| ≤ err x)
+  (hmatch : ∀ᶠ (x : ℝ) in Filter.atTop, |∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, (ArithmeticFunction.vonMangoldt n - a n)| ≤ err x) :
+  RiemannHypothesis
+'WilsonPaper.wilsonTransferNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]

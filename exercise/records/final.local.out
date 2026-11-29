@@ -1,0 +1,49 @@
+W2cZ.finiteEnergyPositive (β : ℝ) (P m : ℕ) (ball : ℝ) (hb : 0 < ball) : 0 < Real.exp (-2 * β * ↑P) * ball ^ m
+'W2cZ.finiteEnergyPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.exteriorQuadratic (r q lam : ℝ) (hr : 0 < r) (eqn : r ^ 2 - lam * r + q = 0) : lam ^ 2 - 4 * q = (r - q / r) ^ 2
+'W2cZ.exteriorQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.primitiveError (n : ℕ) (hn : 0 < n) (S M T : ℂ) (a b : ℝ) (hbulk : ‖T - ↑n * M‖ ≤ a) (hreps : ‖↑n * S - T‖ ≤ b) :
+  ‖S - M‖ ≤ (a + b) / ↑n
+'W2cZ.primitiveError' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.patchEnergy (s t : ℝ) : (s + t) ^ 2 ≤ 2 * s ^ 2 + 2 * t ^ 2
+'W2cZ.patchEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.normalizedVariance (variance x c L K : ℝ) (hc : 0 < c) (hL : 0 < L) (h : c * L * variance ≤ 8 * x * K) :
+  variance ≤ 8 * x * K / (c * L)
+'W2cZ.normalizedVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.bassReciprocity (q lam u : ℂ) (hq : q ≠ 0) (hu : u ≠ 0) :
+  1 - lam * u + q * u ^ 2 = q * u ^ 2 * (1 - lam / (q * u) + q * (1 / (q * u)) ^ 2)
+'W2cZ.bassReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.plateauEndpointError (a b y e : ℝ) (ha : |a - y| ≤ e) (hb : |b - y| ≤ e) : b - a ≤ 2 * e
+'W2cZ.plateauEndpointError' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.smallCorrectionIff (w scale : ℝ → ℝ) (hw : w =O[atTop] scale) :
+  (fun x => Chebyshev.psi x - (x + w x)) =O[atTop] scale ↔ (fun x => Chebyshev.psi x - x) =O[atTop] scale
+'W2cZ.smallCorrectionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.sqrtScaleCorrection (w : ℝ → ℝ) (ε : ℝ) (hε : 0 ≤ ε) (hw : w =O[atTop] fun x => x ^ (1 / 2)) :
+  ((fun x => Chebyshev.psi x - (x + w x)) =O[atTop] fun x => x ^ (1 / 2 + ε)) ↔
+    (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (1 / 2 + ε)
+'W2cZ.sqrtScaleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.treeTraceLimit (moment : ℕ → ℂ) (bad : ℕ → ℝ) (p n : ℕ) (hbound : ∀ (k : ℕ), ‖moment k‖ ≤ ↑p ^ n * bad k)
+  (hbad : Tendsto bad atTop (𝓝 0)) : Tendsto moment atTop (𝓝 0)
+'W2cZ.treeTraceLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.collapsedFactor (D : Set ℂ) (reg fac : ℂ → ℂ) (Z : W2cZ.PostulateZ D reg fac) (htree : ∀ s ∈ D, fac s = 1)
+  (s : ℂ) : s ∈ D → reg s = Z.H s
+'W2cZ.collapsedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.collapsedZeroFree (D : Set ℂ) (reg fac : ℂ → ℂ) (Z : W2cZ.PostulateZ D reg fac) (htree : ∀ s ∈ D, fac s = 1)
+  (s : ℂ) : s ∈ D → reg s ≠ 0
+'W2cZ.collapsedZeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.canonicalPostulate (D : Set ℂ) (reg : ℂ → ℂ) (ha : DifferentiableOn ℂ reg D) (hn : ∀ s ∈ D, reg s ≠ 0) :
+  Nonempty (W2cZ.PostulateZ D reg fun x => 1)
+'W2cZ.canonicalPostulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.zeroWeightedSum (s : Finset ℕ) (w : ℕ → ℂ) : ∑ p ∈ s, w p * 0 = 0
+'W2cZ.zeroWeightedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.noPlateauApproximation (a b y scale : ℕ → ℝ) (d : ℝ) (hd : d ≠ 0)
+  (hj : Tendsto (fun k => (b k - a k) / scale k) atTop (𝓝 d))
+  (ha : Tendsto (fun k => (a k - y k) / scale k) atTop (𝓝 0)) : ¬Tendsto (fun k => (b k - y k) / scale k) atTop (𝓝 0)
+'W2cZ.noPlateauApproximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.actualZetaExclusion (fac : ℂ → ℂ) (Z : W2cZ.PostulateZ W2cZ.rightHalf W2cZ.regularizedZeta fac)
+  (htree : ∀ s ∈ W2cZ.rightHalf, fac s = 1) (s : ℂ) (hs : 1 / 2 < s.re) (h1 : s ≠ 1) : riemannZeta s ≠ 0
+'W2cZ.actualZetaExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+W2cZ.canonicalEmbeddingIff (ha : DifferentiableOn ℂ W2cZ.regularizedZeta W2cZ.rightHalf) :
+  Nonempty (W2cZ.PostulateZ W2cZ.rightHalf W2cZ.regularizedZeta fun x => 1) ↔
+    ∀ s ∈ W2cZ.rightHalf, W2cZ.regularizedZeta s ≠ 0
+'W2cZ.canonicalEmbeddingIff' depends on axioms: [propext, Classical.choice, Quot.sound]

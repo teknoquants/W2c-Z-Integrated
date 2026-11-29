@@ -1,0 +1,8 @@
+data/chain_su2_L16_b0.01_hot.csv 0.002982
+data/chain_su2_L16_b0.01_cold.csv 0.002398
+data/chain_su2_L16_b6_hot.csv 0.863571
+data/chain_su2_L16_b6_cold.csv 0.870008
+data/chain_su3_L16_b0.01_hot.csv 0.000343
+data/chain_su3_L16_b0.01_cold.csv 0.000898
+data/chain_su3_L16_b6_hot.csv 0.540779
+data/chain_su3_L16_b6_cold.csv 0.597639

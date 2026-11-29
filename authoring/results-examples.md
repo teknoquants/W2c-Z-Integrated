@@ -1,0 +1,9 @@
+@@ B.6c|Proposition|A positive eigenvector bounds every eigenvalue
+Let $A$ be a finite nonnegative matrix with $Av=tv$, where every $v_i>0$. For every complex eigenpair $Aw=zw$ with $w\ne0$, $|z|\leq t$.
+Choose $i$ maximizing $c=|w_i|/v_i$. Then $c>0$ and $|w_j|\leq c v_j$ for all $j$. The $i$th row gives $|z||w_i|\leq\sum_j A_{ij}|w_j|\leq c\sum_j A_{ij}v_j=ctv_i=t|w_i|$. Divide by $|w_i|>0$. The vector from B.6b lifts to a positive vector on directed edges by assigning the value of each orbit to all its members. Thus $\sqrt{10}$ is both an eigenvalue of the open-box non-backtracking matrix and an upper bound on all its eigenvalue moduli.
+@@ C.6b|Proposition|Identical fibre gaps allow different conditional means
+On a two-point probability space with masses $1-p,p$, $0<p<1$, let $m(f)=\mathbb E_p f$ and $L_pf=\kappa(f-m(f))$, $\kappa>0$. Then $\mathbb E_pL_pf=0$ and $\mathbb E_p(fL_pf)=\kappa\,\mathrm{Var}_p(f)$. The mean of the indicator of the second state equals $p$.
+Writing $f=(a,b)$ gives $m=(1-p)a+pb$ and $\mathrm{Var}_p(f)=p(1-p)(a-b)^2$. Expand the two products in the Dirichlet form to obtain $\kappa$ times the same polynomial. The mean of $L_pf$ vanishes by cancellation. On every centered function the generator is exactly $\kappa I$, so its nonzero eigenvalue is $\kappa$. With $\kappa=1/64$, the choices $p=1/4$ and $p=3/4$ have the same certified inverse bound $64$ and means $1/4$ and $3/4$. Both have the same retained datum if that datum is constant.
+@@ D.5b|Proposition|Periodicity of a single exponential length variable
+For $q>1$ and $u(s)=\exp(-s\log q)$, $u(s-2\pi i/\log q)=u(s)$ for all complex $s$.
+Since $q>1$, $\log q\ne0$. Multiplying out the shifted exponent gives $-s\log q+2\pi i$. Exponentiation separates the two terms and $\exp(2\pi i)=1$. Every single-valued function of this single $u$ inherits that vertical period wherever the composition is defined.

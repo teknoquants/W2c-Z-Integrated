@@ -1,0 +1,334 @@
+{
+  "WilsonPaper.analyticODEExclusion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.arbitrarySquareTransport": [
+    "propext"
+  ],
+  "WilsonPaper.archiveIntegrity": [
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.arithmeticCorrection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.arithmeticMellinIdentity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.arithmeticPlateau": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.bassElimination": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.boundarySchur": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.bracketCertificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.characterSeparation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.compactDLRLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.completeTaggedReplay": [],
+  "WilsonPaper.concentrationWindow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.conditionalCycleAverage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.conditionalDisintegration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.conditionalExteriorLaw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.continuationOfSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.declarationAndProofExact": [],
+  "WilsonPaper.decoderLowerBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.densityOfStatesTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.dobrushinDecay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.evenMomentObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.exactChebyshevCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.exteriorBand": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.exteriorCycleEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.exteriorSeriesDiverges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.factorTransferIffRH": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.fibreVariance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.finiteFitResidual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.finiteHeatBath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.gaugeCovariance": [
+    "propext"
+  ],
+  "WilsonPaper.geometricGridPeriod": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.haarBlocking": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.hashimotoWalks": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.heatBathBalance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.hotColdDiscrepancy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.independentFactor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.integratedResolvent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.logarithmicSquareRootRequiresRH": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.logarithmicTransfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.mellinErrorAnalytic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.nonrealBassRoots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.openCubeEigenvector": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.oppositeHolonomies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.patchMass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.patchProbability": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.patchRayleigh": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.positiveRowBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.primitiveRootMultiplicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.quenchedLogSummable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.rareRegionLogBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.regularReciprocity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.regularizedEntire": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.reversalProduct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.sameGapDifferentMeans": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.separatePrimeGrids": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.shorterCycleBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.squareRootPsiRequiresRH": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.strictEdgeNotForced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.treeBoundary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.treeTraceBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.twoLinkRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.vanishedGerm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.vanishingLocalLog": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.weightedTransferToPsi": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.weilFormTransfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.wilsonTransferNecessity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.zeroExclusionIffRH": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "WilsonPaper.zeroExclusionLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

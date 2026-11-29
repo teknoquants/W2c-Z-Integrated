@@ -1,0 +1,16 @@
+{
+  "exercise_targets": 44,
+  "main_declarations": 69,
+  "companion_declarations": 17,
+  "declarations": 86,
+  "statement_and_proof_references": 172,
+  "word_verbatim_listings": 86,
+  "pdf_pages": 76,
+  "pdf_result_bookmarks": 86,
+  "pdf_internal_links": 306,
+  "word_black_background": true,
+  "black_background_verified_on_every_page": true,
+  "four_figures": true,
+  "word_sha256": "34e1f309fd3800a294c1afdf10bcd74c3409d70646aebcb93a31f7b1a3d68a5f",
+  "pdf_sha256": "a39ef877121c17225eab716c0fefeaa680a583eb7f86b9b9f496489a11d79d6f"
+}

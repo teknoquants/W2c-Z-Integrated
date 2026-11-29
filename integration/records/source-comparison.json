@@ -1,0 +1,19 @@
+{
+  "original_members": {
+    "originals/W2c-Z-Complete-Exercise.zip": 154,
+    "originals/W2c-Z-White-Paper-and-Lean.zip": 40
+  },
+  "edited_paper_members": [
+    "INDEX.md",
+    "README.md",
+    "SHA256SUMS",
+    "authoring/back.md",
+    "authoring/build_paper.py",
+    "authoring/front.md",
+    "authoring/release.py",
+    "publication/Wilson-Cycles-and-the-Riemann-Hypothesis.docx",
+    "publication/Wilson-Cycles-and-the-Riemann-Hypothesis.pdf",
+    "records/publication-checks.json",
+    "requirements-authoring.txt"
+  ]
+}
