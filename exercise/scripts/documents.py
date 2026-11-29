@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Build the Word research documents with editable Office mathematics.
 PDF export uses LibreOffice. Run from any directory after evidence.py.
@@ -51,10 +51,10 @@ def set_color(element,tag,val):
     return child
 
 def material(kind):
-    license_md='# License\n\n'+(ROOT/'LICENSE').read_text().replace('MIT License','**MIT License**',1)
+    license_md='# Licence\n\nRELEASELICENCEBODY'
     if kind=='White-Paper':
         return '\n\n'.join([read('paper'),read('references'),license_md])
-    appendix=['# Full Lean developments','The following listings reproduce every declaration and proof body in the four canonical modules. Each source file carries the full MIT notice printed at the end of the exercise. The check-only packet adds type and axiom queries to these sources.']
+    appendix=['# Full Lean developments','The following listings reproduce every declaration and proof body in the four canonical modules. The full release notice appears at the end of the exercise. The check-only packet adds type and axiom queries to these sources.']
     for module in ['Geometry','Arithmetic','Embedding','Transfer']:
         code=(ROOT/'formal/W2cZ'/(module+'.lean')).read_text().split('-/\n',1)[1]
         appendix+=['## '+module,'\n'+'\x60\x60\x60\n'+code.rstrip()+'\n\x60\x60\x60']
@@ -62,6 +62,11 @@ def material(kind):
                              '\n\n'.join(appendix),read('references'),license_md])
 def style_doc(path,kind,dark):
     doc=Document(path)
+    for p in list(doc.paragraphs):
+        if p.text == "RELEASELICENCEBODY":
+            for section in (ROOT/"LICENSE").read_text().strip().split("\n\n"):
+                p.insert_paragraph_before(" ".join(section.splitlines()))
+            p._p.getparent().remove(p._p)
     sec=doc.sections[0]
     for key,val in [('page_width',8.27),('page_height',11.69),('top_margin',.75),('bottom_margin',.72),
                     ('left_margin',.86),('right_margin',.82),('header_distance',.34),('footer_distance',.32)]:
@@ -149,7 +154,7 @@ def style_doc(path,kind,dark):
     rr=foot.add_run(('Worked exercise' if kind=='Exercise' else 'Research paper')+'     ·     ');rr.font.name='Liberation Sans';rr.font.size=Pt(8);rr.font.color.rgb=RGBColor.from_string(muted)
     field(foot,'PAGE')
     doc.core_properties.title=doc.paragraphs[0].text
-    doc.core_properties.author='W2c-Z exercise contributors'
+    doc.core_properties.author='Roger Cooperman and A.E. Petrunina V.V.'
     doc.core_properties.subject='Wilson holonomy, graph zeta and arithmetic prime counting'
     doc.save(path)
 

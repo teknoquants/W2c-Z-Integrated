@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Compose the institutional front page using the paper's own title and identifiers."""
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -53,15 +53,19 @@ def add_page(anchor):
     def centered(text, size, before, leading, **options):
         p = par(before,leading)
         return face(p.add_run(text),size,**options)
-    def orcid(identifier):
-        p=par(4,18)
-        url="https://orcid.org/"+identifier
-        run=face(p.add_run(url),13.7,"234F89",bold=True)
+    def external(p,url,size,bold=False):
+        run=face(p.add_run(url),size,"234F89",bold=bold)
         run.underline=True
         link=OxmlElement("w:hyperlink")
         link.set(qn("r:id"),p.part.relate_to(url,RT.HYPERLINK,is_external=True))
         link.append(run._r)
         p._p.append(link)
+    def orcid(identifier):
+        external(par(4,18),"https://orcid.org/"+identifier,13.7,True)
+    def release_link(label,url,before):
+        p=par(before,15)
+        face(p.add_run(label+"  "),11.3,"324F78")
+        external(p,url,11.3)
     centered("",1,0,65)
     label=centered("XISOSIS · Institutional Research Paper",12,0,16,color="324F78")
     spacing=OxmlElement("w:spacing")
@@ -82,7 +86,7 @@ def add_page(anchor):
     centered("and A.E. Petrunina V.V.",14.5,5,19,bold=True)
     orcid("0009-0002-4595-736X")
     centered("Vienna · 28 November 2026",14,58,20)
-    centered("GitHub  [GITHUB PLACEHOLDER]",11.3,28,15,color="324F78")
-    centered("DOI  [DOI PLACEHOLDER]",11.3,7,15,color="324F78")
+    release_link("GitHub","https://github.com/teknoquants/W2c-Z-Integrated",28)
+    release_link("DOI","https://doi.org/10.5281/zenodo.24647933",7)
     anchor._p.getparent().remove(anchor._p)
 

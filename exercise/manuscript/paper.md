@@ -2,7 +2,7 @@
 
 **Research paper accompanying W2c-Z · Draft of 28 November 2026**
 
-Weak-Coupling Series · GitHub [GITHUB PLACEHOLDER] · DOI [DOI PLACEHOLDER]
+Weak-Coupling Series · GitHub <https://github.com/teknoquants/W2c-Z-Integrated> · DOI <https://doi.org/10.5281/zenodo.24647933>
 
 **Abstract.** We study Wilson-holonomy weights on primitive non-backtracking cycles. First we isolate the exterior eigenvalue measure that supplies the main term of a finite-graph prime-cycle theorem, with a volume-normalized square-root remainder. For the spatial marginal of a finite-coupling Euclidean Wilson law on the cubic lattice, a finite-energy estimate and localized trial functions imply positive spectral mass arbitrarily near the free spectral edge. In a different limit, in which one regular graph family is assigned to each ordinary prime and its rooted neighborhoods converge to a tree, the normalized Wilson log zeta vanishes, uniformly over the link transports on compact subsets of its original disk. A proposed factorization of the regularized Riemann zeta function then forces its nonvanishing correction factor to equal that regularized function. We identify the precise arithmetic implication, test a finite five-prime version, and give a locally checked Lean formalization of the algebraic and limiting steps.
 
@@ -64,4 +64,4 @@ Independent arithmetic computations locate 10,000 positive critical-line sign ch
 
 A surviving prime-indexed statistic would need a normalization with a demonstrably nonzero local limit or an identified subleading term. It must prescribe the arithmetic correction independently, account for all prime powers with their weights, and give analytic estimates strong enough to invert the transform. An unnormalized cycle count, a limit retaining a positive density of the relevant finite cycles, or an identified Hecke eigenvalue changes the question in a concrete way. None of those objects is computed by the vanishing per-link limit.
 
-**Reproducibility.** The companion archive contains the exercise, linked target index, numerical source and raw records, full Lean project, stand-alone check packet, local kernel transcript, fixtures and checksums. The author-run hosted transcript, public deposit and DOI are pending. GitHub [GITHUB PLACEHOLDER] · DOI [DOI PLACEHOLDER].
+**Reproducibility.** The companion archive contains the exercise, linked target index, numerical source and raw records, full Lean project, stand-alone check packet, local kernel transcript, fixtures and checksums. The author-run hosted transcript is pending. GitHub <https://github.com/teknoquants/W2c-Z-Integrated> · DOI <https://doi.org/10.5281/zenodo.24647933>.

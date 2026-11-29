@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Verify the combined publication, original archives, two proof projects and numerical replay."""
 import argparse
@@ -41,10 +41,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/"authoring"), str(ROOT/"scripts")]
 import companion
 import validate as paper
+RELEASE_URLS = {"https://github.com/teknoquants/W2c-Z-Integrated", "https://doi.org/10.5281/zenodo.24647933"}
 ORCIDS = {"https://orcid.org/0009-0009-5011-2135","https://orcid.org/0009-0002-4595-736X"}
 SOURCE_EDITIONS = {
-    "originals/W2c-Z-Complete-Exercise.zip":"4ff3392e2611b8b81c65c2953240f4c004d999350b2ad614fce75af2b9b86e57",
-    "originals/W2c-Z-White-Paper-and-Lean.zip":"f4125b0061ea94adedb86a49c1d0633448838175e1d1cb936f36921f60efaaee"}
+    "originals/W2c-Z-Complete-Exercise.zip":"f836716a1834378d09fb8106432ff0125a0640adafc3695448f664ee68c729b1",
+    "originals/W2c-Z-White-Paper-and-Lean.zip":"051974f8f88292a35dfd1ac2bab5b2c3cd6062079b97ded6218e466f81926b17"}
 # These are precisely the paper-edition files replaced for the integrated publication.
 PUBLICATION_CHANGES = {"README.md","INDEX.md","SHA256SUMS","requirements-authoring.txt",
     "authoring/front.md","authoring/back.md","authoring/build_paper.py","authoring/release.py",
@@ -72,14 +73,16 @@ def project_files():
 def originals():
     changed=[]
     checked={}
+    notice=" ".join(line for line in (ROOT/"LICENSE").read_text().splitlines() if line).encode("utf-8")
     for name,digest in SOURCE_EDITIONS.items():
         source=ROOT/name
-        expect(sha(source)==digest,"Original archive changed: "+name)
+        expect(sha(source)==digest,"Source edition checksum mismatch: "+name)
         is_ex="Complete-Exercise" in name
         base=ROOT/"exercise" if is_ex else ROOT
         with ZipFile(source) as z:
             expect(z.testzip() is None,"Damaged source ZIP: "+name)
             members=[i for i in z.infolist() if not i.is_dir()]
+            expect(z.comment==notice and all(i.comment==notice for i in members),"Missing member licence: "+name)
             for item in members:
                 parts=PurePosixPath(item.filename).parts
                 expect(len(parts)>1 and ".." not in parts and not item.filename.startswith("/"),"Invalid source member")
@@ -103,6 +106,25 @@ def manifest():
         expect(sha(current[name])==digest,"Checksum mismatch: "+name)
     return len(recorded)
 
+def verify_contents(pdf,nav):
+    page=pdf[nav["Contents"]-1]
+    links=[link for link in page.get_links() if link["kind"]==fitz.LINK_GOTO]
+    labels={name:n for name,n in nav.items() if name not in {pdf.metadata["title"],"Contents"}}
+    spans=[s for block in page.get_text("dict")["blocks"] for line in block.get("lines",[]) for s in line["spans"]]
+    for title,number in labels.items():
+        hits=page.search_for(title)
+        expect(len(hits)==1,"Contents heading missing: "+title)
+        rect=hits[0]
+        ys=(rect.y0+rect.y1)/2
+        hits=[l for l in links if l["from"].y0-1<=ys<=l["from"].y1+1 and l["from"].intersects(rect)]
+        expect(any(l["page"]==number-1 for l in hits),"Incorrect contents destination: "+title)
+        numerals=[fitz.Rect(s["bbox"]) for s in spans if s["text"].strip()==str(number)
+                  and s["bbox"][0]>page.rect.width-105 and s["bbox"][1]-1<=ys<=s["bbox"][3]+1]
+        expect(len(numerals)==1,"Incorrect printed page number: "+title)
+        expect(any(l["from"].intersects(numerals[0]) and l["page"]==number-1 for l in links),
+               "Missing link on printed page number: "+title)
+    return len(labels)
+
 def publication():
     word=paper.PAPER
     main,more=paper.extract(),companion.exercise_entries()
@@ -112,7 +134,7 @@ def publication():
         rel=ET.fromstring(z.read("word/_rels/document.xml.rels"))
     W=paper.WORD
     expect(xml.find(W+"background").get(W+"color")=="000000","Word page background")
-    expect(ORCIDS <= {r.get("Target") for r in rel},"Missing Word author link")
+    expect(ORCIDS | RELEASE_URLS <= {r.get("Target") for r in rel},"Missing Word author or publication link")
     paras=list(xml.iter(W+"p"))
     vals=[paper.paragraph_text(p) for p in paras]
     bookmarks={x.get(W+"name") for x in xml.iter(W+"bookmarkStart")}
@@ -133,9 +155,17 @@ def publication():
         first=pdf[0].get_text()
         expect("XISOSIS" in "".join(first.split()),"Institutional imprint missing")
         for key in ("WILSON CYCLES AND THE","RIEMANN HYPOTHESIS","Roger Cooperman","Petrunina",
-                    "Vienna","[GITHUB PLACEHOLDER]","[DOI PLACEHOLDER]"):
+                    "Vienna",*RELEASE_URLS):
             expect(key in first,"Missing cover text: "+key)
-        expect(ORCIDS <= {l.get("uri") for l in pdf[0].get_links()},"Missing PDF author link")
+        expect(ORCIDS | RELEASE_URLS <= {l.get("uri") for l in pdf[0].get_links()},"Missing PDF cover link")
+        nav = {label:n for level,label,n in pdf.get_toc() if level==1}
+        expect(nav["Contents"]==2,"Contents must follow the cover")
+        for heading in ("Companion F. Finite computations and their scope","References and repository"):
+            start=nav[heading]
+            stop=min((n for n in nav.values() if n>start),default=len(pdf)+1)
+            found={l.get("uri") for n in range(start-1,stop-1) for l in pdf[n].get_links()}
+            expect(RELEASE_URLS <= found,"Missing publication links at "+heading)
+        verify_contents(pdf,nav)
         for level,title,page in pdf.get_toc():
             hit=re.match(r"^(?:Lemma|Proposition|Theorem|Corollary) ([A-GS]\.\d+[a-z]?)\. ",title)
             if level==2 and hit:
@@ -152,7 +182,7 @@ def publication():
         expect(internal>=2*len(es),"Missing PDF proof links")
         summary={"exercise_targets":44,"main_declarations":len(main),"companion_declarations":len(more),
             "declarations":len(es),"statement_and_proof_references":2*len(es),"word_verbatim_listings":len(es),
-            "pdf_pages":len(pdf),"pdf_result_bookmarks":len(pages),"pdf_internal_links":internal,
+            "contents_entries":len(nav)-2,"pdf_pages":len(pdf),"pdf_result_bookmarks":len(pages),"pdf_internal_links":internal,
             "word_black_background":True,"black_background_verified_on_every_page":True,
             "four_figures":len({im[0] for p in pdf for im in p.get_images()} )==4,
             "word_sha256":sha(word),"pdf_sha256":sha(word.with_suffix(".pdf"))}
@@ -184,7 +214,7 @@ def main():
     args=ap.parse_args()
     count=manifest()
     originals()
-    print(f"{count} hashes verified. Both original archives and their source trees checked.",flush=True)
+    print(f"{count} hashes verified. Both revised source editions and their source trees checked.",flush=True)
     paper.replay(paper.PAPER)
     _,_,stats=publication()
     print(f"{stats['declarations']} exact Word listings, {stats['statement_and_proof_references']} linked source citations and {stats['pdf_pages']} black PDF pages verified.",flush=True)

@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Build the editable research paper and its black-page PDF from canonical Lean sources."""
 from __future__ import annotations
@@ -40,6 +40,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate import extract, reference
 import equation_fallback
+import contents
 import companion
 import cover
 import plots
@@ -99,6 +100,9 @@ def full_markdown(entries):
     groups += companion.markdown(entries, more)
     back = (SRC/"back.md").read_text().replace("EVIDENCEMARK",companion.evidence()).replace("EXBIBMARK",companion.bibliography())
     groups += ["PAGECUT",back]
+    notice = (ROOT/"LICENSE").read_text().strip()
+    source_notice = "\n\n".join(" ".join(p.splitlines()) for p in notice.split("\n\n"))
+    groups[-1] = groups[-1].replace(source_notice, "LICENSEMARK")
     return "\n\n".join(groups).replace("99{,}998{,}242.79662679","99{,}998{,}242.79662678")
 
 def fonts(style,name,size,color=None):
@@ -188,7 +192,7 @@ def fix_document(doc,entries):
         elif t=="SUBTITLEMARK":
             set_paragraph(p,"Cover Subtitle","The eliminated-fibre gap, the exterior spectral measure, and the arithmetic error term")
         elif t=="COVERMETA":
-            set_paragraph(p,"Cover Meta","Weak-Coupling Series   ·   W2c-Z research paper\n28 November 2026   ·   44 exercise targets   ·   69 Lean 4.36.0 results\n\nGitHub   [GITHUB PLACEHOLDER]\nDOI   [DOI PLACEHOLDER]")
+            set_paragraph(p,"Cover Meta","Weak-Coupling Series   ·   W2c-Z research paper\n28 November 2026   ·   44 exercise targets   ·   69 Lean 4.36.0 results\n\nGitHub   https://github.com/teknoquants/W2c-Z-Integrated\nDOI   https://doi.org/10.5281/zenodo.24647933")
         elif t=="PAGECUT":
             # A page-break property on the following paragraph avoids empty trailing pages.
             nxt=p._p.getnext()
@@ -225,8 +229,9 @@ def fix_document(doc,entries):
             for par in license.split("\n\n"):
                 p.insert_paragraph_before(" ".join(par.splitlines()),style="License Text")
             p._p.getparent().remove(p._p)
-        elif t in ("Reproducing the proofs","Definitions used by the listings","References and repository","License"):
+        elif t in ("Reproducing the proofs","Definitions used by the listings","References and repository","Licence"):
             p.paragraph_format.page_break_before=True
+    contents.insert(doc)
     # Word and LibreOffice both have access to a mathematical font supporting the OMML glyphs.
     settings=doc.settings.element
     for elem in settings.iter(qn("m:mathFont")):elem.set(qn("m:val"),"DejaVu Math TeX Gyre")
@@ -295,8 +300,8 @@ def dark_pdf(light,out):
            "The missing step in blocking","Reading the results",
            *[f"Unit {u}. {title}" for u,(title,_) in UNITS.items()],
            "Finite examples and the proof record","Reproducing the proofs",
-           "Definitions used by the listings","References and repository","License"]
-    mains.extend(["Abstract", "Mathematical developments from the exercise","Companion Lean proofs",
+           "Definitions used by the listings","References and repository","Licence"]
+    mains.extend([contents.TITLE, "Abstract", "Mathematical developments from the exercise","Companion Lean proofs",
                   "Numerical evidence from the exercise","Exercise references",
                   *[f"Companion {k}. {v}" for k,v in companion.CHAPTERS.items()]])
     toc=[[1,TITLE,1]];seen=set()
@@ -334,6 +339,7 @@ def main():
     subprocess.run(["soffice","-env:UserInstallation="+(directory/"lo-profile").as_uri(),
                     "--headless","--convert-to","pdf","--outdir",str(directory),str(light)],check=True)
     dark_pdf(directory/"print.pdf",out/(STEM+".pdf"))
+    contents.cache_numbers(doc,out/(STEM+".pdf"))
     dark_word(doc,out/(STEM+".docx"),directory)
     print(f"Generated Word and PDF editions for {len(combined)} declarations.")
 if __name__=="__main__":main()

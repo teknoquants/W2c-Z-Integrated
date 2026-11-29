@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Build the combined release with source-level coverage and byte-level archive checks."""
 import argparse
@@ -84,15 +84,20 @@ def main():
     output.parent.mkdir(exist_ok=True,parents=True)
     prefix="W2c-Z-Integrated/"
     files.append(sums)
+    notice=" ".join(line for line in (ROOT/"LICENSE").read_text().splitlines() if line).encode("utf-8")
     with ZipFile(output,"w",compression=ZIP_DEFLATED,compresslevel=6) as z:
+        z.comment=notice
         for f in sorted(files):
-            z.write(f,prefix+f.relative_to(ROOT).as_posix())
+            name=prefix+f.relative_to(ROOT).as_posix()
+            z.write(f,name)
+            z.getinfo(name).comment=notice
     with ZipFile(output) as z:
+        verify.expect(z.comment==notice and all(i.comment==notice for i in z.infolist()),"ZIP member licence")
         verify.expect(z.testzip() is None,"ZIP CRC mismatch")
         verify.expect(len(z.namelist())==len(files) and len(set(z.namelist()))==len(files),"ZIP member inventory")
         for f in files:
             verify.expect(z.read(prefix+f.relative_to(ROOT).as_posix())==f.read_bytes(),"ZIP differs: "+str(f))
-    print(f"{len(files)} members verified byte for byte. Both original ZIPs included.")
+    print(f"{len(files)} members verified byte for byte. Both revised source editions included.")
     print(f"{stats['pdf_pages']} black PDF pages, {len(es)} exact Lean listings, {2*len(es)} linked statement and proof references.")
     print("SHA-256",verify.sha(output))
 

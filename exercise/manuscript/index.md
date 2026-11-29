@@ -39,7 +39,7 @@ A theorem name in the last column identifies the exact Lean component. The word 
 | F.2 | Gauge and finite-graph reproduction | Seeded simulation and spectrum scripts; data dictionary |
 | F.3 | Local formal verification | Four modules, 17 declarations, canonical packet and axiom transcript |
 | F.4 | Tagged Python replay | One named record per check |
-| F.5 | Packaged exercise and research draft | Manifest supplied; hosted record, GitHub and DOI pending |
+| F.5 | Packaged exercise and research draft | Manifest and release links supplied; hosted record pending |
 | G.1 | Normalized tree log vanishes and $H$ is forced | Counting proof; Lean `treeTraceLimit` and `collapsedFactor` |
 | G.2 | Spectral and one-grid obstructions | Zero-germ and periodicity arguments with explicit domains |
 | G.3 | Conditional continuation of the sum | Holomorphic logarithm; normal convergence needs its own proof |

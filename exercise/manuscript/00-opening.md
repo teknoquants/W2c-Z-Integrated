@@ -3,7 +3,7 @@
 **W2c-Z · Worked research exercise · Units A–G**
 
 Weak-Coupling Series | 28 November 2026  
-GitHub [GITHUB PLACEHOLDER] · DOI [DOI PLACEHOLDER]
+GitHub <https://github.com/teknoquants/W2c-Z-Integrated> · DOI <https://doi.org/10.5281/zenodo.24647933>
 
 **Question.** Can a lower bound on the cost of fluctuations of a lattice gauge field give a square-root error for counting ordinary primes? Work through two distinct prime-counting problems. In the first, a prime is a closed lattice walk that goes around its route once. In the second, it is an ordinary integer prime. The exercise identifies exactly where information is lost when one tries to pass from the first problem to the second.
 

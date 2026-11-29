@@ -4,4 +4,4 @@
 - `lake-build.log` records the local package build. Mathlib's module-system compatibility warnings do not replace or invalidate the individual kernel results.
 - `validation.csv` reports 451 deterministic finite, symbolic, integrity and record checks across all 44 targets. `python-replay.log` counts them by target. Open research obligations are identified in the exercise.
 - `chains_L*.log`, `weak_su*.log`, the spectra and slice logs and `arithmetic.log` record the experiment invocations. Complete numerical results, parameter settings and seeds are in the data directory.
-- Public GitHub [GITHUB PLACEHOLDER], DOI [DOI PLACEHOLDER] and any separately authorized author-hosted transcript are pending. A hosted return can be checked using `scripts/check_return.py` without replacing the retained local record.
+- GitHub <https://github.com/teknoquants/W2c-Z-Integrated> and DOI <https://doi.org/10.5281/zenodo.24647933> are the release identifiers. A separate author-hosted transcript is pending. A hosted return can be checked using `scripts/check_return.py` without replacing the retained local record.

@@ -5,12 +5,13 @@
   "declarations": 86,
   "statement_and_proof_references": 172,
   "word_verbatim_listings": 86,
-  "pdf_pages": 76,
+  "contents_entries": 28,
+  "pdf_pages": 77,
   "pdf_result_bookmarks": 86,
-  "pdf_internal_links": 306,
+  "pdf_internal_links": 362,
   "word_black_background": true,
   "black_background_verified_on_every_page": true,
   "four_figures": true,
-  "word_sha256": "34e1f309fd3800a294c1afdf10bcd74c3409d70646aebcb93a31f7b1a3d68a5f",
-  "pdf_sha256": "a39ef877121c17225eab716c0fefeaa680a583eb7f86b9b9f496489a11d79d6f"
+  "word_sha256": "af8b7b3d2eb39ded6b266db087e70a95d9aa75d63b553f0d7651e3a0326df285",
+  "pdf_sha256": "d01634910f0cd86d63160a9938fce92ef79f558267bb71b12f46d4a530af22c9"
 }

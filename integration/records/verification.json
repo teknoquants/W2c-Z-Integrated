@@ -31,5 +31,6 @@
   "exercise_target_count": 44,
   "paper_sieve_limit": 100000000,
   "paper_sieve_value": 99998242.79662678,
-  "computations": "Replayed the exercise validations against the supplied raw records and independently recomputed the paper finite examples. The 36 simulations are preserved as supplied."
+  "computations": "Replayed the exercise validations against the supplied raw records and independently recomputed the paper finite examples. The 36 simulations are preserved as supplied.",
+  "release_metadata_revision": "2026-11-29"
 }

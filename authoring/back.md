@@ -38,14 +38,24 @@ DEFINITIONMARK
 5. **Clay Mathematics Institute.** *Riemann Hypothesis*. Statement and mathematical context for the ordinary zeta problem. <https://www.claymath.org/millennium/riemann-hypothesis/>
 6. **The Mathlib Community.** *Mathlib for Lean 4*, pinned release v4.36.0. The sources used here include the Riemann zeta function and its functional equation, the von Mangoldt Dirichlet series, the prime number theorem, and the Mellin transform. <https://github.com/leanprover-community/mathlib4>
 
-**Project repository**   [GITHUB PLACEHOLDER]
+**Project repository**   <https://github.com/teknoquants/W2c-Z-Integrated>
 
-**Archival identifier**   [DOI PLACEHOLDER]
+**Archival identifier**   <https://doi.org/10.5281/zenodo.24647933>
 
 # Exercise references
 
 EXBIBMARK
 
-# License
+# Licence
 
-LICENSEMARK
+Licence. MIT License.
+
+Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
+
+Permission is herebygranted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or sub‐tantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+
+Previously released W2 materials retain their own attribution.

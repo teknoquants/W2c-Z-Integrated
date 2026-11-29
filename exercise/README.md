@@ -1,6 +1,6 @@
 # W2c-Z · Wilson cycles and arithmetic primes
 
-Start with **documents/W2c-Z-Exercise.docx** or its PDF. The exercise contains 44 worked targets in Units A–G, four figures, numerical tables, a claim index, the complete Lean developments, references and the MIT license. The shorter **documents/W2c-Z-White-Paper.pdf** presents the main theorems and proofs. Both Word documents use a light editing page and native editable equations. The PDFs use black pages and selectable light equations. Repository: [GITHUB PLACEHOLDER]. DOI: [DOI PLACEHOLDER].
+Start with **documents/W2c-Z-Exercise.docx** or its PDF. The exercise contains 44 worked targets in Units A–G, four figures, numerical tables, a claim index, the complete Lean developments, references and the MIT license. The shorter **documents/W2c-Z-White-Paper.pdf** presents the main theorems and proofs. Both Word documents use a light editing page and native editable equations. The PDFs use black pages and selectable light equations. Repository: <https://github.com/teknoquants/W2c-Z-Integrated>. DOI: <https://doi.org/10.5281/zenodo.24647933>.
 
 The prime-indexed construction uses per-oriented-link normalization followed by a locally tree-like limit at each fixed prime. All its fixed-length Wilson coefficients vanish. It therefore forces the holomorphic correction to equal the regularized arithmetic zeta function. The interacting conditional variance estimate has an explicit Poincaré premise. The sharp Wilson Lifshitz tail, an independent arithmetic transfer, and a hosted Lean run are open or pending as indicated in the target index.
 
@@ -39,4 +39,18 @@ The first command regenerates the finite simulations, spectra, arithmetic, valid
 | data | 36 raw chain records, replayable spatial slices, arithmetic and graph outputs |
 | figures | Four publication figures regenerated from the data |
 
-`SHA256SUMS.release` lists the released files. `LICENSE` contains the full MIT license. The local return is `records/final.local.out`. No hosted return or public repository/DOI has been issued as part of this exercise.
+`SHA256SUMS.release` lists the released files. `LICENSE` contains the full MIT license. The local return is `records/final.local.out`. The local transcript is included. An author-run hosted transcript is pending.
+
+## Licence
+
+Licence. MIT License.
+
+Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
+
+Permission is herebygranted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or sub‐tantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+
+Previously released W2 materials retain their own attribution.

@@ -20,7 +20,7 @@ Two starts at the same coupling are separate chains. The integrated autocorrelat
 
 **Formal exercise.** Verify the premises of each declaration before looking at its proof. **Locally kernel-checked.** Four locked modules use Lean 4.36.0 and Mathlib v4.36.0. Their 17 theorems include the finite exterior-error inequality, the plateau obstruction, the square-root correction equivalence for the actual arithmetic function, the bad-ball limit step and the consequence of the factorization for the actual zeta function. Each module also records which facts enter as hypotheses. The stand-alone packet contains every proof and a type and axiom query for each theorem. It requires the pinned Mathlib environment.
 
-The audit compares every source outside marked proof bodies byte for byte with its locked template. It checks the SHA-256 digests, the full packet and the order and content of all 17 axiom reports. The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. The canonical local run is `records/final.local.out`. An author-run hosted transcript and permanent repository and DOI identifiers are pending. The appendix reproduces all four Lean developments in editable form.
+The audit compares every source outside marked proof bodies byte for byte with its locked template. It checks the SHA-256 digests, the full packet and the order and content of all 17 axiom reports. The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. The canonical local run is `records/final.local.out`. An author-run hosted transcript is pending. The appendix reproduces all four Lean developments in editable form.
 
 ## F.4  Python validation and scope
 
@@ -32,4 +32,18 @@ For a quick negative control, change one entry of `explicit_10000` in the first 
 
 **Release exercise.** Extract the ZIP and start with its root README. From that directory run `python scripts/reproduce.py verify` to check hashes, the locked packet and tagged numerical checks. Run `python scripts/reproduce.py all` to regenerate the simulations, arithmetic and figures in an extracted working copy. To rebuild Lean independently, enter `formal`, fetch the Mathlib cache if needed, and run `lake build`. The packet and the raw return are included so replay can run without a network connection once the Python dependencies are installed.
 
-The archive includes an editable exercise, a research paper distilled from it, PDFs, mathematical source, the complete local Lean code and Python validators, seeds, measurements, figures, and a SHA-256 manifest. MIT terms appear in the source files and at the end of both documents. GitHub [GITHUB PLACEHOLDER] and DOI [DOI PLACEHOLDER] are reserved for the authors' public release.
+The archive includes an editable exercise, a research paper distilled from it, PDFs, mathematical source, the complete local Lean code and Python validators, seeds, measurements, figures, and a SHA-256 manifest. MIT terms appear in the source files and at the end of both documents. GitHub <https://github.com/teknoquants/W2c-Z-Integrated> and DOI <https://doi.org/10.5281/zenodo.24647933> are the release identifiers.
+
+## Licence
+
+Licence. MIT License.
+
+Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
+
+Permission is herebygranted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or sub‐tantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+
+Previously released W2 materials retain their own attribution.

@@ -1,24 +1,24 @@
-# MIT License
+# Licence. MIT License.
 #
-# Copyright (c) 2026 W2c-Z exercise contributors
+# Copyright (c) 2026 Roger Cooperman; A.E. Petrunina V.V.
 #
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
+# Permission is herebygranted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the “Software”), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
 #
 # The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
+# copies or sub‐tantial portions of the Software.
 #
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+# THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+# AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE   SOFTWARE.
+#
+# Previously released W2 materials retain their own attribution.
 
 """Read the two source editions and assemble their mathematical companion."""
 import csv
@@ -120,7 +120,7 @@ def article_text(target, raw):
     if target == "F.4":
         raw = raw.replace("From the root run", "From the exercise directory run").replace("The document's claim index", "The exercise claim index")
     if target == "F.5":
-        raw = "Both original ZIPs are preserved in **originals/**. The exercise, its source code, simulations and independent packet are expanded under **exercise/**. The integrated verification command is **python3 integration/verify.py**. It checks the manifest, both proof records, source listings and numerical evidence. GitHub [GITHUB PLACEHOLDER] and DOI [DOI PLACEHOLDER] identify the slots for the public release."
+        raw = "Both source editions are included in **originals/** with the release licence and identifiers. The exercise, its source code, simulations and independent packet are expanded under **exercise/**. The integrated verification command is **python3 integration/verify.py**. It checks the manifest, both proof records, source listings and numerical evidence. The project repository is <https://github.com/teknoquants/W2c-Z-Integrated>. The archival record is <https://doi.org/10.5281/zenodo.24647933>."
     if target == "G.8":
         raw = raw.replace("No instance of that structure for the arithmetic half-plane is asserted unconditionally.", "Constructing that instance independently on the arithmetic half-plane remains open.")
     return raw

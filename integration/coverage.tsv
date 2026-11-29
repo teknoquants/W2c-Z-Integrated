@@ -34,7 +34,7 @@ F.1	Finite arithmetic evidence	The sieve and finite zero truncations are reprodu
 F.2	Finite gauge evidence	Retained hot and cold chains are separate. Their measured discrepancy, the Ritz residuals and the fitted tail slopes have different uncertainty sources.
 F.3	Formal evidence	Seventeen locked exercise theorems complement the 69 paper results. The records in this edition come from local Lean runs.
 F.4	Numerical replay	Every exercise target has tagged checks. Passing them verifies the recorded finite assertions with their specified tolerances.
-F.5	Release record	Both source archives and their original manifests are retained. The new combined manifest also covers the revised publication.
+F.5	Release record	Both source editions carry the release licence. The provenance record gives the original and revised archive hashes, and the combined manifest covers the publication.
 G.1	Local-limit obstruction	Fix the prime and the walk length before taking the graph limit. Bad-ball density controls the normalized trace for all unitary fields.
 G.2	Continuation and periodicity	A vanishing analytic germ continues as zero on a connected domain. Stronger exclusion claims require the stated restrictions on the prefactor.
 G.3	Conditional analytic continuation	Uniqueness continues the sum of the series. Convergence of the individual prime contributions on a larger domain is independent.
